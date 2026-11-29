@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>金玥珠寶銀樓｜黃金・鑽石婚戒・珍珠翡翠・台北示範站</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+<style>
+:root{--main:#b8860b;--gold:#c9a227;--deep:#5b1a1a;--wine:#7f1d1d;--cream:#fdf8ee;--sand:#f5ead0;--ink:#2b2b2b;--muted:#666}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.7}
+.demo-bar{background:#b91c1c;color:#fff;text-align:center;padding:8px 12px;font-size:14px;font-weight:700;letter-spacing:1px;position:sticky;top:0;z-index:99}
+header{background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.08);position:sticky;top:34px;z-index:98}
+.nav{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:14px 20px}
+.logo{font-family:"Noto Serif TC",serif;font-size:24px;font-weight:900;color:var(--deep)}.logo span{color:var(--gold)}
+.nav a{color:var(--ink);text-decoration:none;margin-left:18px;font-size:15px;font-weight:500}
+.nav a.cta{background:var(--deep);color:#fff;padding:8px 18px;border-radius:999px}
+.hero{background:linear-gradient(135deg,#3f0d0d 0%,var(--deep) 55%,#8a6d1b 130%);color:#fff;text-align:center;padding:84px 20px 96px}
+.hero.ic{font-size:56px}
+.hero h1{font-family:"Noto Serif TC",serif;font-size:44px;font-weight:900;line-height:1.3;margin:12px 0}
+.hero p{font-size:19px;opacity:.92;max-width:640px;margin:0 auto 28px}
+.btn{display:inline-block;background:var(--gold);color:#2b1d00;padding:14px 34px;border-radius:999px;font-weight:900;text-decoration:none;font-size:17px;margin:4px}
+.btn.ghost{background:transparent;border:2px solid #fff;color:#fff}
+.btn.dark{background:var(--deep);color:#fff}
+section{max-width:1080px;margin:0 auto;padding:64px 20px}
+h2{font-family:"Noto Serif TC",serif;font-size:30px;font-weight:900;color:var(--deep);text-align:center;margin-bottom:8px}
+.sub{text-align:center;color:var(--muted);margin-bottom:36px}
+.badges{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+.badges span{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);padding:6px 16px;border-radius:999px;font-size:14px}
+.filters{text-align:center;margin-bottom:28px}
+.filters button{border:2px solid var(--deep);background:#fff;color:var(--deep);padding:9px 20px;border-radius:999px;margin:4px;font-size:15px;font-weight:700;cursor:pointer}
+.filters button.active{background:var(--deep);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.card{border:1px solid #eee;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.card.thumb{height:150px;display:flex;align-items:center;justify-content:center;font-size:64px;background:var(--sand)}
+.card.body{padding:20px}
+.card h3{font-size:19px;margin-bottom:6px}
+.tag{display:inline-block;background:var(--cream);color:var(--deep);font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;margin-bottom:8px}
+.price{color:var(--deep);font-weight:900;font-size:20px;margin-top:10px}
+.price small{color:var(--muted);font-size:13px;font-weight:400}
+.tool{background:var(--cream);border-radius:20px;padding:36px 28px}
+.q{margin-bottom:18px}
+.q label{display:block;font-weight:700;margin-bottom:8px}
+.q select,.q input[type=text],.q input[type=tel],.q input[type=date],.q input[type=number],.q textarea{width:100%;padding:12px;border:1.5px solid #ddd;border-radius:10px;font-size:16px;font-family:inherit}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{border:1.5px solid #ccc;background:#fff;padding:9px 16px;border-radius:999px;cursor:pointer;font-size:15px}
+.opts button.sel{background:var(--deep);border-color:var(--deep);color:#fff;font-weight:700}
+#calcResult{background:#fff;border:2px dashed var(--gold);border-radius:14px;padding:20px;margin-top:20px;display:none}
+#calcResult h3{color:var(--deep);margin-bottom:6px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.step{background:var(--cream);border-radius:16px;padding:24px 18px;text-align:center}
+.step.n{width:48px;height:48px;background:var(--deep);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;margin:0 auto 12px}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.member{border:1px solid #eee;border-radius:16px;padding:26px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.avatar{width:96px;height:96px;border-radius:50%;background:var(--deep);color:#fff;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;margin:0 auto 14px}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.review{background:#fff;border:1px solid #eee;border-left:5px solid var(--gold);border-radius:12px;padding:22px;box-shadow:0 4px 12px rgba(0,0,0,.05)}
+.stars{color:var(--gold);letter-spacing:2px;font-size:18px}
+.faq-item{border:1px solid #eee;border-radius:12px;margin-bottom:12px;overflow:hidden}
+.faq-q{width:100%;text-align:left;background:#fff;border:none;padding:18px 20px;font-size:16px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between}
+.faq-a{display:none;padding:0 20px 18px;color:var(--muted)}
+.faq-item.open.faq-a{display:block}
+.form-wrap{background:var(--deep);border-radius:20px;padding:36px 28px;color:#fff}
+.form-wrap h2{color:#fff}
+.form-wrap.sub{color:#ecd9b0}
+.form-wrap label{display:block;font-weight:700;margin:14px 0 6px}
+.form-wrap input,.form-wrap select,.form-wrap textarea{width:100%;padding:12px;border-radius:10px;border:none;font-size:16px;font-family:inherit}
+#msgBox{width:100%;min-height:150px;padding:14px;border-radius:10px;font-size:15px;font-family:inherit;margin-top:14px;display:none}
+.copy-btn{background:var(--gold);color:#2b1d00;border:none;padding:13px 28px;border-radius:999px;font-weight:900;font-size:16px;cursor:pointer;margin-top:12px}
+.copy-ok{color:#fde68a;font-weight:700;margin-left:10px}
+footer{background:#222;color:#bbb;text-align:center;padding:36px 20px 110px;font-size:14px}
+.mobile-bar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:99;background:#fff;box-shadow:0 -2px 12px rgba(0,0,0,.15);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:10px}
+.mobile-bar a{flex:1;text-align:center;padding:13px;border-radius:999px;font-weight:900;text-decoration:none;font-size:16px}
+.mobile-bar.call{background:#fff;border:2px solid var(--deep);color:var(--deep)}
+.mobile-bar.book{background:var(--deep);color:#fff}
+@media(max-width:640px){
+.hero h1{font-size:30px}.hero{padding:56px 16px 64px}
+section{padding:44px 16px}.nav a:not(.cta){display:none}
+.mobile-bar{display:flex}
+}
+</style>
+<style>html,body{overflow-x:hidden}</style>
+</head>
+<body>
+<div class="demo-bar">⚠ DEMO 示範網站｜店名、價目、地點、評價皆為示範假設，非真實店家</div>
+<header><div class="nav">
+<div class="logo">💍 金玥<span>珠寶銀樓</span></div>
+<div><a href="#products">商品價目</a><a href="#calc">選購試算</a><a href="#team">團隊</a><a href="#faq">常見問題</a><a class="cta" href="#book">預約鑑賞</a></div>
+</div></header>
+
+<div class="hero">
+<div class="ic">✨</div>
+<h1>傳承三代的好手藝，<br>值得戴一輩子的好珠寶</h1>
+<p>黃金・鑽石・珍珠・翡翠，當日金價透明公告、附保證書、終身免費清洗保養。婚戒訂製 14 天交件。</p>
+<a class="btn" href="#calc">戒圍＋預算試算 →</a>
+<a class="btn ghost" href="#products">看看商品價目</a>
+<div class="badges"><span>✓ 附保證書</span><span>✓ 終身免費清洗</span><span>✓ 舊金回收換新</span><span>✓ 婚戒訂製 14 天交件</span></div>
+<p style="margin-top:18px;font-size:14px;opacity:.85">📍 台北市大同區示範路 12 號（示範地址）｜⏰ 每日 10:30–21:00・全年無休（除夕至初二除外）</p>
+</div>
+
+<section id="products">
+<h2>商品價目表</h2>
+<p class="sub">金價每日浮動，以下為示範參考價，實際售價以當日店內公告金價為準</p>
+<div class="filters">
+<button class="active" onclick="filterItems('all',this)">全部商品</button>
+<button onclick="filterItems('gold',this)">黃金飾品</button>
+<button onclick="filterItems('diamond',this)">鑽石婚戒</button>
+<button onclick="filterItems('pearl',this)">珍珠翡翠</button>
+<button onclick="filterItems('silver',this)">銀飾輕珠寶</button>
+</div>
+<div class="grid" id="productGrid">
+<div class="card" data-cat="gold"><div class="thumb">📿</div><div class="body"><span class="tag">黃金飾品</span><h3>9999 純金項鍊・一錢</h3><p>經典麻花鍊身，戴起來有份量又不咬脖子，送禮自用兩相宜，附保證書。</p><p class="price">NT$ 12,800 起 <small>/ 依當日金價浮動</small></p></div></div>
+<div class="card" data-cat="gold"><div class="thumb">💛</div><div class="body"><span class="tag">黃金飾品</span><h3>9999 純金手鐲・二錢</h3><p>實心龍鳳手鐲，結婚、滿月、週歲最受歡迎的傳家款，可刻字留念。</p><p class="price">NT$ 25,600 起 <small>/ 依當日金價浮動</small></p></div></div>
+<div class="card" data-cat="gold"><div class="thumb">🪙</div><div class="body"><span class="tag">黃金飾品</span><h3>金元寶・金條擺件</h3><p>一兩金元寶與 5 錢金條，開幕、喬遷、升遷送禮首選，附精美禮盒。</p><p class="price">NT$ 9,800 起 <small>/ 依當日金價浮動</small></p></div></div>
+<div class="card" data-cat="diamond"><div class="thumb">💍</div><div class="body"><span class="tag">鑽石婚戒</span><h3>經典六爪鑽戒・30 分</h3><p>0.30 克拉圓鑽，GIA 認證，18K 白金戒台，婚禮上最亮眼的那一顆。</p><p class="price">NT$ 38,000 起 <small>/ 附 GIA 證書</small></p></div></div>
+<div class="card" data-cat="diamond"><div class="thumb">💎</div><div class="body"><span class="tag">鑽石婚戒</span><h3>永恆對戒・18K 金</h3><p>男女對戒各一，內圈可刻名字與紀念日，霧面與亮面雙質感可選。</p><p class="price">NT$ 32,000 起 <small>/ 一對・附保證書</small></p></div></div>
+<div class="card" data-cat="diamond"><div class="thumb">✨</div><div class="body"><span class="tag">鑽石婚戒</span><h3>訂製婚戒・50 分起</h3><p>自選主石、戒台與刻字，14 天交件，專人陪你從選石到試戴全程。</p><p class="price">NT$ 68,000 起 <small>/ 依主石等級報價</small></p></div></div>
+<div class="card" data-cat="pearl"><div class="thumb">🦪</div><div class="body"><span class="tag">珍珠翡翠</span><h3>日本 Akoya 珍珠項鍊</h3><p>7–7.5mm 圓潤珍珠，光澤細膩，媽媽、婆婆、新娘都愛的氣質款。</p><p class="price">NT$ 18,800 起 <small>/ 附珍珠鑑定書</small></p></div></div>
+<div class="card" data-cat="pearl"><div class="thumb">🟢</div><div class="body"><span class="tag">珍珠翡翠</span><h3>冰種翡翠平安扣</h3><p>天然 A 貨翡翠，種水乾淨，平安扣寓意平平安安，附翡翠鑑定證書。</p><p class="price">NT$ 22,000 起 <small>/ 附鑑定證書</small></p></div></div>
+<div class="card" data-cat="silver"><div class="thumb">🌙</div><div class="body"><span class="tag">銀飾輕珠寶</span><h3>925 純銀手鍊</h3><p>輕珠寶入門款，簡約百搭，送閨蜜、送自己都適合，附擦銀布與收納盒。</p><p class="price">NT$ 1,680 起</p></div></div>
+<div class="card" data-cat="silver"><div class="thumb">⭐</div><div class="body"><span class="tag">銀飾輕珠寶</span><h3>925 純銀耳環・鋯石款</h3><p>小巧閃亮不浮誇，日常通勤、約會都好戴，敏感耳也適用。</p><p class="price">NT$ 1,280 起</p></div></div>
+</div>
+</section>
+
+<section id="calc">
+<div class="tool">
+<h2>💍 戒圍＋預算選購試算</h2>
+<p class="sub">選用途、戒圍與預算，馬上推薦適合的款式，結果會自動帶進預約表單</p>
+<div class="q"><label>選購用途</label><div class="opts" data-q="use">
+<button onclick="pick(this,'use','求婚／結婚')">💍 求婚／結婚</button>
+<button onclick="pick(this,'use','送禮')">🎁 送禮（生日／週年／母親節）</button>
+<button onclick="pick(this,'use','犒賞自己')">✨ 犒賞自己</button>
+<button onclick="pick(this,'use','傳家／保值')">🏺 傳家／保值</button></div></div>
+<div class="q"><label>戒圍（國際圍，約 6–20 號）</label>
+<select id="ringSize">
+<option value="">不知道戒圍（到店免費量圍）</option>
+<option>6 號（內徑約 14.6mm）</option><option>8 號（內徑約 15.3mm）</option>
+<option>10 號（內徑約 16.0mm）</option><option>12 號（內徑約 16.7mm）</option>
+<option>14 號（內徑約 17.3mm）</option><option>16 號（內徑約 18.0mm）</option>
+<option>18 號（內徑約 18.6mm）</option><option>20 號（內徑約 19.3mm）</option>
+</select></div>
+<div class="q"><label>預算範圍</label><div class="opts" data-q="budget">
+<button onclick="pick(this,'budget','1萬以下')">1 萬以下</button>
+<button onclick="pick(this,'budget','1–3萬')">1–3 萬</button>
+<button onclick="pick(this,'budget','3–6萬')">3–6 萬</button>
+<button onclick="pick(this,'budget','6萬以上')">6 萬以上</button></div></div>
+<div class="q"><label>偏好材質</label><div class="opts" data-q="mat">
+<button onclick="pick(this,'mat','黃金')">黃金</button>
+<button onclick="pick(this,'mat','鑽石／K金')">鑽石／K金</button>
+<button onclick="pick(this,'mat','珍珠／翡翠')">珍珠／翡翠</button>
+<button onclick="pick(this,'mat','都看看')">都可以，先看看</button></div></div>
+<button class="btn dark" onclick="calcPick()">看推薦款式 →</button>
+<div id="calcResult"></div>
+<p style="margin-top:14px;font-size:13px;color:var(--muted)">※ 試算為示範參考，黃金售價依當日金價浮動，鑽石依主石等級報價，實際售價以店內公告為準。</p>
+</div>
+</section>
+
+<section>
+<h2>鑑賞流程</h2>
+<p class="sub">從預約到戴上心愛的珠寶，五步驟輕鬆完成</p>
+<div class="steps">
+<div class="step"><div class="n">1</div><h3>預約鑑賞</h3><p>Line 或電話預約，告知用途與預算，我們先備好適合的款式等你。</p></div>
+<div class="step"><div class="n">2</div><h3>專人介紹</h3><p>鑑定師一對一介紹材質、等級與保養方式，不懂也沒關係，慢慢聽。</p></div>
+<div class="step"><div class="n">3</div><h3>試戴挑選</h3><p>現場試戴比對，量戒圍、看光澤，挑到最適合你的那一款。</p></div>
+<div class="step"><div class="n">4</div><h3>客製刻字</h3><p>婚戒、對戒可免費刻字，名字、紀念日都刻得進去，約 3–5 個工作天。</p></div>
+<div class="step"><div class="n">5</div><h3>售後保養</h3><p>附保證書，終身免費清洗、免費檢查鑲爪，舊金回收換新另有優惠。</p></div>
+</div>
+</section>
+
+<section id="team">
+<h2>團隊介紹</h2>
+<p class="sub">三代傳承的銀樓，師傅的手藝與待客的真心都沒變</p>
+<div class="team">
+<div class="member"><div class="avatar">金</div><h3>陳金發 店長・第三代傳人</h3><p style="color:var(--deep);font-weight:700">珠寶鑑定師・28 年經驗</p><p>阿公 1968 年創店，他從 18 歲跟著學打金。最堅持的一件事：金價每天照牌價、不亂加價，「客人戴得安心，生意才做得久」。</p></div>
+<div class="member"><div class="avatar">玥</div><h3>陳玥如 鑑定師・副店長</h3><p style="color:var(--deep);font-weight:700">GIA 鑽石鑑定・12 年經驗</p><p>專長鑽石與翡翠鑑定，幫上千對新人挑到命定婚戒。最常說的話：「鑽石沒有最好，只有最適合你。」</p></div>
+<div class="member"><div class="avatar">師</div><h3>阿榮師傅 金工師傅</h3><p style="color:var(--deep);font-weight:700">手工金工・35 年經驗</p><p>店裡的訂製婚戒、改款、刻字都出自他手。老客人拿著阿嬤留下的金飾來改款，他總能改得既保留回憶、又合現在的眼光。</p></div>
+</div>
+</section>
+
+<section>
+<h2>客人怎麼說</h2>
+<p class="sub">開店 58 年，老客人帶新客人，是我們最驕傲的招牌（示範數字）</p>
+<div class="reviews">
+<div class="review"><div class="stars">★★★★★</div><p>「求婚戒指在這裡買的，玥如小姐很有耐心，陪我們看了兩個小時，完全不催。戒指戴上去那一刻，我太太哭了，謝謝你們。」</p><p><b>— 志豪・求婚鑽戒客人</b></p></div>
+<div class="review"><div class="stars">★★★★★</div><p>「媽媽的金手鐲是阿嬤傳下來的，拿來請阿榮師傅改成適合我的尺寸，改得超漂亮，媽媽看到一直說『阿嬤一定很開心』。」</p><p><b>— 淑芬・金飾改款客人</b></p></div>
+<div class="review"><div class="stars">★★★★★</div><p>「金價每天都照牌價寫在門口，清清楚楚。舊金換新也算得明明白白，不會有『怎麼越換越少』的感覺，家裡三代都在這裡買。」</p><p><b>— 阿嬌姨・30 年老客人</b></p></div>
+<div class="review"><div class="stars">★★★★☆</div><p>「珍珠項鍊買來送婆婆，婆婆超喜歡，還說要介紹給她的姊妹。唯一提醒：假日人很多，建議先預約，店員才有時間慢慢介紹。」</p><p><b>— 美玲・珍珠項鍊客人</b></p></div>
+</div>
+</section>
+
+<section id="faq">
+<h2>常見問題</h2>
+<p class="sub">金價、訂製、保固、回收一次解答</p>
+<div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">今天的金價怎麼算？<span>＋</span></button><div class="faq-a">黃金售價依當日店內公告牌價計算，牌價每日 10:30 更新並寫在門口與 Line 官方帳號。試算頁的價格為示範參考價，實際售價以到店當日牌價為準。</div></div>
+<div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">怎麼預約鑑賞？需要先付訂金嗎？<span>＋</span></button><div class="faq-a">下方表單填寫後複製訊息傳到官方 Line，或直接來電預約。單純鑑賞不用付訂金；訂製婚戒需付 30% 訂金，交件時付清尾款。</div></div>
+<div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">婚戒訂製要多久？可以刻字嗎？<span>＋</span></button><div class="faq-a">訂製婚戒約 14 天交件，急件可洽詢加急（約 7 天，另收加急費）。內圈刻字免費，可刻名字、紀念日或一句短話，刻字約需 3–5 個工作天。</div></div>
+<div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">買了之後可以退換嗎？<span>＋</span></button><div class="faq-a">未配戴、吊牌完整且附保證書，7 天內可換等值商品一次；客製刻字商品與特價商品恕不退換。尺寸不合可免費改圍一次（鑽石鑲嵌款視款式而定）。</div></div>
+<div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">舊金可以回收或換新嗎？<span>＋</span></button><div class="faq-a">可以。本店與他店黃金皆可回收，依當日回收牌價秤重計價；舊金換新款另有工錢優惠。請攜帶身分證件辦理，回收過程全程透明秤重。</div></div>
+<div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">怎麼來？附近好停車嗎？可以刷卡或分期嗎？<span>＋</span></button><div class="faq-a">捷運示範站 1 號出口步行約 4 分鐘；開車可停對面示範停車場，消費滿 NT$10,000 折抵 1 小時停車費。支援現金、信用卡，刷卡滿 NT$30,000 可分 3 期零利率。</div></div>
+</section>
+
+<section id="book">
+<div class="form-wrap">
+<h2>預約鑑賞／訂購</h2>
+<p class="sub">填完表單，複製訊息傳到官方 Line 就完成預約</p>
+<label>姓名 *</label><input type="text" id="fName" placeholder="例：王小明">
+<label>聯絡電話 *</label><input type="tel" id="fPhone" placeholder="例：0912-345-678">
+<label>想看的商品</label>
+<select id="fProduct">
+<option value="">請選擇商品</option>
+<option>9999 純金項鍊・一錢 NT$12,800 起</option>
+<option>9999 純金手鐲・二錢 NT$25,600 起</option>
+<option>金元寶・金條擺件 NT$9,800 起</option>
+<option>經典六爪鑽戒・30 分 NT$38,000 起</option>
+<option>永恆對戒・18K 金 NT$32,000 起</option>
+<option>訂製婚戒・50 分起 NT$68,000 起</option>
+<option>日本 Akoya 珍珠項鍊 NT$18,800 起</option>
+<option>冰種翡翠平安扣 NT$22,000 起</option>
+<option>925 純銀手鍊 NT$1,680 起</option>
+<option>925 純銀耳環・鋯石款 NT$1,280 起</option>
+<option>先到店鑑賞再決定</option>
+</select>
+<label>希望鑑賞日期</label><input type="date" id="fDate">
+<label>需求備註／試算結果</label><textarea id="fNote" rows="3" placeholder="例：想看求婚戒指，預算 3–5 萬，女友戒圍約 10 號…"></textarea>
+<button class="btn" style="margin-top:20px;width:100%" onclick="genMsg()">產生 LINE 預約訊息</button>
+<textarea id="msgBox" readonly></textarea>
+<button class="copy-btn" id="copyBtn" style="display:none" onclick="copyMsg()">一鍵複製訊息</button>
+<span class="copy-ok" id="copyOk"></span>
+<p style="margin-top:16px;font-size:14px;color:#ecd9b0">送出後請將訊息貼到官方 Line（ID：@jinyue-demo，示範帳號），我們會在營業時間內回覆確認。</p>
+</div>
+</section>
+
+<footer>
+<p>金玥珠寶銀樓｜黃金・鑽石・珍珠・翡翠（示範網站）</p>
+<p>電話 02-4567-8901（示範號碼）・台北市大同區示範路 12 號（示範地址）・每日 10:30–21:00</p>
+<p style="margin-top:12px">本網站為一頁式網站示範作品，店名、價目、地點、團隊、評價皆為示範假設，非真實店家；正式使用前請換成真實資料。</p>
+<p>© 2026 金玥珠寶銀樓 Demo｜由 MONO AI 影像工作室示範製作</p>
+</footer>
+
+<div class="mobile-bar">
+<a class="call" href="tel:0245678901">📞 打電話</a>
+<a class="book" href="#book">預約鑑賞</a>
+</div>
+
+<script>
+function filterItems(cat,btn){
+document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+document.querySelectorAll('#productGrid.card').forEach(c=>{
+c.style.display=(cat==='all'||c.dataset.cat===cat)?'':'none';
+});
+}
+function toggleFaq(btn){btn.parentElement.classList.toggle('open');}
+var ans={};
+function pick(el,q,v){
+el.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('sel'));
+el.classList.add('sel');ans[q]=v;
+}
+function calcPick(){
+var need=['use','budget','mat'];
+for(var i=0;i<need.length;i++){if(!ans[need[i]]){alert('請先選用途、預算與偏好材質喔！（戒圍不知道也沒關係）');return;}}
+var ring=document.getElementById('ringSize').value||'未量圍（到店免費量圍）';
+var rec,prod,note;
+if(ans.use==='求婚／結婚'&&ans.budget!=='1萬以下'){
+if(ans.budget==='6萬以上'){rec='訂製婚戒・50 分起';prod='訂製婚戒・50 分起 NT$68,000 起';note='自選主石與戒台、免費刻字，14 天交件，是求婚最有誠意的選擇。';}
+else{rec='經典六爪鑽戒・30 分';prod='經典六爪鑽戒・30 分 NT$38,000 起';note='0.30 克拉圓鑽＋GIA 認證，經典六爪最顯鑽，預算內最受新人歡迎。';}
+}else if(ans.use==='傳家／保值'||ans.mat==='黃金'){
+if(ans.budget==='1萬以下'){rec='金元寶・金條擺件';prod='金元寶・金條擺件 NT$9,800 起';note='保值又有吉祥寓意，開幕、喬遷、升遷送禮都體面。';}
+else{rec='9999 純金手鐲・二錢';prod='9999 純金手鐲・二錢 NT$25,600 起';note='實心龍鳳手鐲，傳家首選，可刻字留念，保值性最好。';}
+}else if(ans.mat==='珍珠／翡翠'){
+rec='日本 Akoya 珍珠項鍊';prod='日本 Akoya 珍珠項鍊 NT$18,800 起';note='7–7.5mm 圓潤珍珠，光澤細膩，氣質百搭，送媽媽、送婆婆零失誤。';
+}else if(ans.budget==='1萬以下'){
+rec='925 純銀手鍊';prod='925 純銀手鍊 NT$1,680 起';note='輕珠寶入門首選，簡約百搭，送閨蜜、犒賞自己都適合。';
+}else if(ans.use==='送禮'){
+rec='冰種翡翠平安扣';prod='冰種翡翠平安扣 NT$22,000 起';note='天然 A 貨翡翠，平安寓意最討長輩歡心，附鑑定證書。';
+}else{
+rec='永恆對戒・18K 金';prod='永恆對戒・18K 金 NT$32,000 起';note='男女對戒各一，內圈可刻名字與紀念日，日常戴也不違和。';
+}
+var box=document.getElementById('calcResult');
+box.style.display='block';
+box.innerHTML='<h3>推薦款式：'+rec+'</h3><p>'+note+'</p>'
++'<p style="margin-top:6px">用途：'+ans.use+'｜戒圍：'+ring+'｜預算：'+ans.budget+'｜偏好：'+ans.mat+'</p>'
++'<p style="margin-top:8px;font-weight:700">已幫你把這款帶進下方預約表單囉！</p>';
+var sel=document.getElementById('fProduct');
+for(var j=0;j<sel.options.length;j++){if(sel.options[j].value===prod){sel.selectedIndex=j;}}
+document.getElementById('fNote').value='推薦：'+rec+'。用途：'+ans.use+'／戒圍：'+ring+'／預算：'+ans.budget+'／偏好：'+ans.mat+'。'+note;
+box.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function genMsg(){
+var n=document.getElementById('fName').value.trim();
+var p=document.getElementById('fPhone').value.trim();
+if(!n||!p){alert('請先填寫姓名與電話喔！');return;}
+var msg='\n姓名：'+n+'\n電話：'+p
++'\n商品：'+(document.getElementById('fProduct').value||'未選擇')
++'\n希望日期：'+(document.getElementById('fDate').value||'未指定')
++'\n備註：'+(document.getElementById('fNote').value.trim()||'無');
+var box=document.getElementById('msgBox');
+box.style.display='block';box.value=msg;
+document.getElementById('copyBtn').style.display='inline-block';
+document.getElementById('copyOk').textContent='';
+box.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function copyMsg(){
+var box=document.getElementById('msgBox');
+function done(){document.getElementById('copyOk').textContent='✓ 已複製！貼到 LINE 就可以傳囉';}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(box.value).then(done).catch(function(){box.select();document.execCommand('copy');done();});}
+else{box.select();document.execCommand('copy');done();}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鐵拳格鬥學院｜台北拳擊・泰拳・踢拳課程</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans TC",-apple-system,"Microsoft JhengHei","PingFang TC",sans-serif;color:#1c1c1c;background:#fafafa;line-height:1.7;overflow-x:hidden}
+.demo-bar{background:#dc2626;color:#fff;text-align:center;padding:8px 12px;font-size:14px;font-weight:700;letter-spacing:1px}
+header{background:#141414;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50}
+header .logo{font-size:22px;font-weight:900;letter-spacing:2px}
+header .logo span{color:#e63946}
+header nav a{color:#fff;text-decoration:none;margin-left:18px;font-size:15px}
+.hero{background:linear-gradient(135deg,#141414 0%,#3d0c11 60%,#e63946 135%);color:#fff;text-align:center;padding:90px 20px 80px}
+.hero h1{font-size:44px;font-weight:900;line-height:1.25;margin-bottom:16px}
+.hero h1 span{color:#f4a259}
+.hero p{font-size:19px;max-width:640px;margin:0 auto 28px;color:#f3d9d9}
+.btn{display:inline-block;background:#e63946;color:#fff;padding:14px 34px;border-radius:999px;font-weight:700;text-decoration:none;font-size:17px;border:none;cursor:pointer}
+.btn:hover{background:#c1121f}
+.btn.ghost{background:transparent;border:2px solid #fff;margin-left:12px}
+section{max-width:1080px;margin:0 auto;padding:64px 20px}
+h2{font-size:30px;font-weight:900;color:#141414;text-align:center;margin-bottom:8px}
+.sub{text-align:center;color:#6b7280;margin-bottom:36px}
+.filters{text-align:center;margin-bottom:28px}
+.filters button{background:#fff;border:2px solid #141414;color:#141414;padding:8px 20px;border-radius:999px;margin:4px;cursor:pointer;font-size:15px;font-weight:700}
+.filters button.active{background:#e63946;border-color:#e63946;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.card{background:#fff;border-radius:16px;padding:24px;box-shadow:0 4px 16px rgba(0,0,0,.08);border-top:5px solid #e63946}
+.card .tag{display:inline-block;background:#fee2e2;color:#b91c1c;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.card h3{font-size:20px;color:#141414;margin-bottom:6px}
+.card p{font-size:15px;color:#4b5563;margin-bottom:12px}
+.price{font-size:22px;font-weight:900;color:#c1121f}
+.price small{font-size:13px;color:#6b7280;font-weight:400}
+.quiz{background:#141414;border-radius:20px;padding:36px 28px;color:#fff}
+.quiz h2{color:#fff}
+.quiz .sub{color:#d1d5db}
+.quiz label{display:block;font-weight:700;margin:18px 0 8px}
+.quiz .opts{display:flex;flex-wrap:wrap;gap:10px}
+.quiz .opts button{background:rgba(255,255,255,.1);color:#fff;border:2px solid rgba(255,255,255,.4);padding:10px 18px;border-radius:999px;cursor:pointer;font-size:15px}
+.quiz .opts button.sel{background:#e63946;border-color:#e63946}
+.quiz-result{background:#fff;color:#141414;border-radius:12px;padding:20px;margin-top:24px;display:none}
+.quiz-result h3{font-size:20px;margin-bottom:6px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.step{background:#fff;border-radius:16px;padding:24px;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.step .num{width:48px;height:48px;background:#e63946;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;margin:0 auto 12px}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.member{background:#fff;border-radius:16px;padding:28px;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.avatar{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#141414,#e63946);color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;margin:0 auto 14px}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.review{background:#fff;border-radius:16px;padding:24px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.review .stars{color:#f59e0b;font-size:18px;letter-spacing:2px}
+.faq-item{background:#fff;border-radius:12px;margin-bottom:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.faq-q{padding:18px 20px;font-weight:700;cursor:pointer;color:#141414;display:flex;justify-content:space-between}
+.faq-a{padding:0 20px 18px;color:#4b5563;display:none}
+.faq-item.open .faq-a{display:block}
+form{background:#fff;border-radius:20px;padding:32px 28px;box-shadow:0 4px 20px rgba(0,0,0,.1)}
+form label{display:block;font-weight:700;margin:14px 0 6px;color:#141414}
+form input,form select,form textarea{width:100%;padding:12px;border:2px solid #d1d5db;border-radius:10px;font-size:16px;font-family:inherit}
+form input:focus,form select:focus,form textarea:focus{border-color:#e63946;outline:none}
+#lineMsg{background:#f1f5f9;border-radius:12px;padding:18px;margin-top:20px;white-space:pre-wrap;display:none;font-size:15px}
+.copy-ok{color:#15803d;font-weight:700;margin-left:10px;display:none}
+footer{background:#141414;color:#d1d5db;text-align:center;padding:36px 20px;font-size:14px}
+.mobile-bar{display:none}
+@media(max-width:768px){
+  .hero h1{font-size:32px}
+  header nav{display:none}
+  section{padding:48px 16px}
+  .mobile-bar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:99;background:#fff;box-shadow:0 -2px 12px rgba(0,0,0,.15)}
+  .mobile-bar a{flex:1;text-align:center;padding:14px 0;font-weight:700;text-decoration:none;font-size:16px}
+  .mobile-bar a.call{color:#141414}
+  .mobile-bar a.book{background:#e63946;color:#fff}
+  body{padding-bottom:52px}
+}
+</style>
+</head>
+<body>
+<div class="demo-bar">DEMO 示範網站｜本頁店名、價目、地點、評價皆為示範假設，非真實店家資訊</div>
+<header><div class="logo">鐵拳<span>格鬥</span>學院</div><nav><a href="#menu">課程價目</a><a href="#quiz">課程配對</a><a href="#team">教練團</a><a href="#faq">常見問題</a><a href="#book">預約體驗</a></nav></header>
+
+<section class="hero" style="max-width:none;padding:90px 20px 80px">
+<h1>出拳之前，<br>先戰勝<span>自己</span>。</h1>
+<p>零基礎也能開始。拳擊、泰拳、踢拳與體能訓練，小班制教學、教練全程盯動作，練出力量，也練出自信。</p>
+<a class="btn" href="#book">預約免費體驗課</a><a class="btn ghost" href="#menu">看看課程</a>
+<p style="margin-top:22px;font-size:14px;color:#d1d5db">營業時間 07:00–22:00（週日 09:00–18:00）｜示範地址：台北市信義區示範路 168 號 B1</p>
+</section>
+
+<section id="menu">
+<h2>課程與收費</h2>
+<p class="sub">點分類只看你想看的，體驗課單堂 NT$499，可全額折抵報名費</p>
+<div class="filters">
+<button class="active" data-filter="all">全部</button>
+<button data-filter="boxing">拳擊</button>
+<button data-filter="muaythai">泰拳</button>
+<button data-filter="kick">踢拳</button>
+<button data-filter="fitness">體能訓練</button>
+<button data-filter="special">專項班</button>
+</div>
+<div class="grid" id="menuGrid">
+<div class="card" data-cat="boxing"><span class="tag">拳擊</span><h3>拳擊入門班</h3><p>零基礎專班：基本站架、直拳勾拳、步法移動，8 堂打好底子。</p><div class="price">NT$ 4,800 <small>/ 8 堂</small></div></div>
+<div class="card" data-cat="boxing"><span class="tag">拳擊</span><h3>拳擊進階對練班</h3><p>組合拳、閃躲反擊、沙包與輕接觸對練，適合有基礎想升級的學員。</p><div class="price">NT$ 6,400 <small>/ 8 堂</small></div></div>
+<div class="card" data-cat="muaythai"><span class="tag">泰拳</span><h3>泰拳實戰班</h3><p>拳腿肘膝八肢並用，踢靶、抱架與掃踢訓練，燃脂效率最高的一門課。</p><div class="price">NT$ 6,800 <small>/ 8 堂</small></div></div>
+<div class="card" data-cat="muaythai"><span class="tag">泰拳</span><h3>泰拳體能燃脂班</h3><p>以泰拳動作為核心的高強度間歇訓練，一堂平均消耗約 700 大卡。</p><div class="price">NT$ 5,600 <small>/ 8 堂</small></div></div>
+<div class="card" data-cat="kick"><span class="tag">踢拳</span><h3>踢拳綜合格鬥班</h3><p>拳擊＋腿法＋膝撞的綜合格鬥入門，節奏快、對抗感強。</p><div class="price">NT$ 6,400 <small>/ 8 堂</small></div></div>
+<div class="card" data-cat="fitness"><span class="tag">體能訓練</span><h3>格鬥體能特訓</h3><p>核心、爆發力與肌耐力專項訓練，幫你的拳更有力、體力更持久。</p><div class="price">NT$ 4,200 <small>/ 8 堂</small></div></div>
+<div class="card" data-cat="fitness"><span class="tag">體能訓練</span><h3>一對一私人教練課</h3><p>依你的目標客製課表，動作逐一修正，進步速度最快。</p><div class="price">NT$ 1,800 <small>/ 堂</small></div></div>
+<div class="card" data-cat="special"><span class="tag">專項班</span><h3>女子防身術班</h3><p>針對真實情境設計：掙脫、反擊與脫身，小班制、女性教練帶班。</p><div class="price">NT$ 5,200 <small>/ 8 堂</small></div></div>
+<div class="card" data-cat="special"><span class="tag">專項班</span><h3>兒童拳擊班（7–12 歲）</h3><p>從遊戲中學協調、紀律與自信，培養專注力，家長可在旁觀課。</p><div class="price">NT$ 4,000 <small>/ 8 堂</small></div></div>
+<div class="card" data-cat="special"><span class="tag">專項班</span><h3>全館無限暢打月卡</h3><p>全課程任上、自主練習區無限使用，適合想天天來練的你。</p><div class="price">NT$ 3,600 <small>/ 月</small></div></div>
+</div>
+</section>
+
+<section id="quiz">
+<div class="quiz">
+<h2>體能目標課程配對</h2>
+<p class="sub">回答三個問題，找出最適合你的第一堂課，結果會自動帶進下方預約表單</p>
+<label>1. 你來練格鬥最想達成什麼？</label>
+<div class="opts" data-q="goal"><button data-v="fat">減脂塑身</button><button data-v="defense">學防身自保</button><button data-v="fight">想認真打實戰</button><button data-v="stress">紓壓、找回活力</button></div>
+<label>2. 你過去的運動經驗？</label>
+<div class="opts" data-q="exp"><button data-v="none">幾乎沒運動習慣</button><button data-v="some">有規律運動，但沒打過格鬥</button><button data-v="have">打過拳擊或相關格鬥</button></div>
+<label>3. 每週能來練幾天？</label>
+<div class="opts" data-q="days"><button data-v="one">1 天</button><button data-v="two">2–3 天</button><button data-v="many">4 天以上</button></div>
+<div style="text-align:center;margin-top:26px"><button class="btn" onclick="calcClass()">看我的配對課程</button></div>
+<div class="quiz-result" id="quizResult"></div>
+</div>
+</section>
+
+<section>
+<h2>從體驗到上場，四個步驟</h2>
+<p class="sub">第一次走進拳館，我們這樣帶你開始</p>
+<div class="steps">
+<div class="step"><div class="num">1</div><h3>預約體驗課</h3><p>線上填表或私訊預約，體驗課 NT$499，可全額折抵報名。</p></div>
+<div class="step"><div class="num">2</div><h3>體能評估</h3><p>教練了解你的目標與身體狀況，推薦最適合的班別。</p></div>
+<div class="step"><div class="num">3</div><h3>開始上課</h3><p>小班制教學，裝備可現場租借，先來上課、裝備慢慢買。</p></div>
+<div class="step"><div class="num">4</div><h3>定期檢測</h3><p>每 8 堂一次體能與技術檢測，看見自己的進步，升級下一階段。</p></div>
+</div>
+</section>
+
+<section id="team">
+<h2>教練團</h2>
+<p class="sub">每一位教練，都打過真的比賽、帶過真的學生</p>
+<div class="team">
+<div class="member"><div class="avatar">阿猛</div><h3>李猛｜總教練・拳擊</h3><p>前全國拳擊錦標賽金牌，執教 12 年。帶過 300 多位零基礎學員，最擅長把複雜動作拆成學得會的步驟。</p></div>
+<div class="member"><div class="avatar">阿泰</div><h3>陳泰安｜泰拳主教練</h3><p>曾赴泰國訓練兩年，職業戰績 18 勝 4 負。課堂氣氛熱血但安全第一，對練強度永遠依學員程度調整。</p></div>
+<div class="member"><div class="avatar">小筑</div><h3>林小筑｜女子防身・體能教練</h3><p>女子防身術專項教練、肌力體能認證。相信防身不是比力氣，是比觀念與反應，學員回購率全館最高。</p></div>
+</div>
+</section>
+
+<section>
+<h2>學員怎麼說</h2>
+<div class="reviews">
+<div class="review"><div class="stars">★★★★★</div><p>「完全零基礎來上體驗課，教練超有耐心，一堂課下來滿身汗但超爽，三個月瘦了 6 公斤。」</p><p><strong>— 家豪，29 歲・工程師</strong></p></div>
+<div class="review"><div class="stars">★★★★★</div><p>「下班來打拳是我一天最期待的事。壓力大的時候打沙包，回家睡得特別好。」</p><p><strong>— 婉婷，35 歲・行銷主管</strong></p></div>
+<div class="review"><div class="stars">★★★★★</div><p>「女兒上兒童拳擊班半年，專注力明顯變好，教練對小孩很有辦法，她每週都吵著要來。」</p><p><strong>— 淑芬，41 歲・學員家長</strong></p></div>
+<div class="review"><div class="stars">★★★★☆</div><p>「防身班學的不是花招，是真的能用的觀念。教練會模擬真實情境，練完走夜路安心很多。」</p><p><strong>— 佩珊，26 歲・護理師</strong></p></div>
+</div>
+</section>
+
+<section id="faq">
+<h2>常見問題</h2>
+<div class="faq-item"><div class="faq-q">完全沒運動過，可以上嗎？ <span>+</span></div><div class="faq-a">完全可以，超過一半學員都是零基礎入門。入門班從最基本的站架與出拳開始，強度循序漸進，教練會依你的體能調整。</div></div>
+<div class="faq-item"><div class="faq-q">體驗課要準備什麼？ <span>+</span></div><div class="faq-a">穿著運動服、帶水壺和毛巾即可，拳套與手綁帶現場免費租借。建議提前 10 分鐘到，先暖身、認識場地。</div></div>
+<div class="faq-item"><div class="faq-q">課程可以請假或補課嗎？ <span>+</span></div><div class="faq-a">可以，8 堂課程效期 3 個月，提前 12 小時請假可免費補課一次，臨時請假可改約自主練習時段。</div></div>
+<div class="faq-item"><div class="faq-q">報名後可以退費嗎？ <span>+</span></div><div class="faq-a">開課前 7 天可全額退費；開課後依已上堂數比例退還未上堂數費用，退費手續費 NT$200，詳細規則以報名合約為準。</div></div>
+<div class="faq-item"><div class="faq-q">女生上課安全嗎？會不會被打傷？ <span>+</span></div><div class="faq-a">安全是第一原則。入門與體能班完全不對練；進階對練班採輕接觸、配戴完整護具，教練全程在旁控場。</div></div>
+<div class="faq-item"><div class="faq-q">附近好停車嗎？ <span>+</span></div><div class="faq-a">館內附設單車停放區，機車可停示範路路邊格，開車可停示範路公有地下停車場（步行約 2 分鐘）。</div></div>
+</section>
+
+<section id="book">
+<h2>預約免費體驗課</h2>
+<p class="sub">填完表單，點「產生 LINE 訊息」，複製貼到 LINE 就能傳給我們</p>
+<form id="bookForm" onsubmit="return genMsg(event)">
+<label>姓名</label><input id="fName" required placeholder="例如：王小明">
+<label>電話</label><input id="fTel" required placeholder="例如：0912-345-678">
+<label>想預約的課程</label>
+<select id="fItem">
+<option>免費體驗課－拳擊入門班</option><option>免費體驗課－泰拳實戰班</option><option>免費體驗課－泰拳體能燃脂班</option><option>免費體驗課－踢拳綜合格鬥班</option><option>免費體驗課－格鬥體能特訓</option><option>免費體驗課－女子防身術班</option><option>免費體驗課－兒童拳擊班（7–12 歲）</option><option>一對一私人教練課 NT$1,800 / 堂</option><option>全館無限暢打月卡 NT$3,600 / 月</option><option>其他（請寫在備註）</option>
+</select>
+<label>希望日期</label><input id="fDate" type="date">
+<label>備註（目標、經驗、配對結果等）</label><textarea id="fNote" rows="3" placeholder="例如：零基礎，想減脂，配對結果是泰拳體能燃脂班"></textarea>
+<div style="text-align:center;margin-top:20px"><button class="btn" type="submit">產生 LINE 訊息</button></div>
+</form>
+<div id="lineMsg"></div>
+<div style="text-align:center;margin-top:14px"><button class="btn" id="copyBtn" style="display:none" onclick="copyMsg()">一鍵複製訊息</button><span class="copy-ok" id="copyOk">已複製！貼到 LINE 就可以傳囉</span></div>
+</section>
+
+<footer>
+<p><strong>鐵拳格鬥學院</strong>｜營業時間 07:00–22:00（週日 09:00–18:00）｜示範地址：台北市信義區示範路 168 號 B1｜示範電話：02-2700-0001</p>
+<p style="margin-top:10px">本頁為示範網站，店名、價目、地點、評價皆為示範假設內容，非真實店家資訊，正式使用前請更換為真實資料。</p>
+</footer>
+
+<div class="mobile-bar"><a class="call" href="tel:0227000001">打電話</a><a class="book" href="#book">預約體驗</a></div>
+
+<script>
+const answers={};
+document.querySelectorAll('.opts button').forEach(b=>{b.addEventListener('click',()=>{const q=b.parentElement.dataset.q;b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');answers[q]=b.dataset.v;});});
+document.querySelectorAll('.filters button').forEach(b=>{b.addEventListener('click',()=>{document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('active'));b.classList.add('active');const f=b.dataset.filter;document.querySelectorAll('#menuGrid .card').forEach(c=>{c.style.display=(f==='all'||c.dataset.cat===f)?'':'none';});});});
+function calcClass(){
+  const goal=answers.goal, exp=answers.exp, days=answers.days;
+  if(!goal||!exp||!days){alert('請先回答三個問題喔！');return;}
+  let rec='', item='', why='';
+  if(goal==='defense'){rec='女子防身術班（NT$5,200 / 8 堂）';item='免費體驗課－女子防身術班';why='從真實情境出發，教你掙脫、反擊與脫身，小班制、女性教練帶班，最適合第一次接觸格鬥的你。';}
+  else if(goal==='fat'){rec='泰拳體能燃脂班（NT$5,600 / 8 堂）';item='免費體驗課－泰拳體能燃脂班';why='以泰拳動作為核心的高強度間歇訓練，一堂平均消耗約 700 大卡，燃脂效率全館最高。';}
+  else if(goal==='fight'){
+    if(exp==='have'){rec='拳擊進階對練班（NT$6,400 / 8 堂）';item='免費體驗課－拳擊入門班';why='你已有基礎，直接挑戰組合拳、閃躲反擊與輕接觸對練，往實戰更進一步。';}
+    else{rec='泰拳實戰班（NT$6,800 / 8 堂）';item='免費體驗課－泰拳實戰班';why='拳腿肘膝八肢並用，從基礎打起，八堂課建立完整的實戰底子。';}
+  }
+  else{
+    if(exp==='none'){rec='拳擊入門班（NT$4,800 / 8 堂）';item='免費體驗課－拳擊入門班';why='零基礎最友善的起點，基本功扎實、節奏輕鬆，打完一身汗、心情超好。';}
+    else{rec='踢拳綜合格鬥班（NT$6,400 / 8 堂）';item='免費體驗課－踢拳綜合格鬥班';why='拳擊＋腿法＋膝撞，節奏快、對抗感強，是紓壓效果最直接的一門課。';}
+  }
+  if(days==='many'&&goal!=='defense'){rec+='，也可以考慮全館無限暢打月卡（NT$3,600 / 月）';}
+  const r=document.getElementById('quizResult');
+  r.style.display='block';
+  r.innerHTML='<h3>配對給你：'+rec+'</h3><p>'+why+'</p><p>已經幫你把這堂課帶進下方預約表單，直接填姓名電話就能預約免費體驗課囉！</p>';
+  const sel=document.getElementById('fItem');
+  for(let i=0;i<sel.options.length;i++){if(sel.options[i].text===item){sel.selectedIndex=i;break;}}
+  document.getElementById('fNote').value='課程配對結果：'+rec;
+  r.scrollIntoView({behavior:'smooth',block:'center'});
+}
+document.querySelectorAll('.faq-q').forEach(q=>{q.addEventListener('click',()=>{q.parentElement.classList.toggle('open');});});
+function genMsg(e){
+  e.preventDefault();
+  const msg='【鐵拳格鬥學院・預約】\n姓名：'+document.getElementById('fName').value+'\n電話：'+document.getElementById('fTel').value+'\n課程：'+document.getElementById('fItem').value+'\n希望日期：'+(document.getElementById('fDate').value||'未指定')+'\n備註：'+(document.getElementById('fNote').value||'無');
+  const box=document.getElementById('lineMsg');
+  box.textContent=msg; box.style.display='block';
+  document.getElementById('copyBtn').style.display='inline-block';
+  document.getElementById('copyOk').style.display='none';
+  box.scrollIntoView({behavior:'smooth',block:'center'});
+  return false;
+}
+function copyMsg(){
+  const t=document.getElementById('lineMsg').textContent;
+  if(navigator.clipboard){navigator.clipboard.writeText(t).then(()=>{document.getElementById('copyOk').style.display='inline';});}
+  else{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();document.getElementById('copyOk').style.display='inline';}
+}
+</script>
+</body>
+</html>

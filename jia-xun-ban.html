@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>安駕駕訓班｜一次考過・安心上路・台北示範班</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1B3A6B;--yellow:#FFC531;--dark:#1A2027;--cream:#F6F9FF;--line:#DCE4F0;--green:#2E7D32}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans TC",-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;color:var(--dark);background:var(--cream);line-height:1.7;overflow-x:hidden}
+.demo-bar{background:#000;color:#FFD54F;text-align:center;padding:9px 12px;font-size:14px;font-weight:700;letter-spacing:2px;position:sticky;top:0;z-index:200}
+.demo-bar span{background:#FFD54F;color:#000;border-radius:4px;padding:1px 8px;margin-right:8px}
+header{max-width:1100px;margin:0 auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.logo{font-family:"Noto Serif TC",serif;font-size:30px;font-weight:900;color:var(--blue);letter-spacing:2px}
+.logo small{display:block;font-family:"Noto Sans TC",sans-serif;font-size:12px;color:#8a7a6a;letter-spacing:4px}
+nav a{margin-left:18px;color:var(--dark);text-decoration:none;font-weight:500;font-size:15px}
+nav a:hover{color:var(--blue)}
+.hero{background:linear-gradient(135deg,#1B3A6B 0%,#274E8C 55%,#FFC531 130%);color:#fff;text-align:center;padding:74px 20px 84px}
+.hero.tag{display:inline-block;background:var(--yellow);color:#1A2027;font-weight:900;padding:5px 16px;border-radius:99px;font-size:14px;letter-spacing:2px}
+.hero h1{font-family:"Noto Serif TC",serif;font-size:clamp(36px,7vw,60px);line-height:1.25;margin:18px 0 10px}
+.hero h1 em{font-style:normal;color:var(--yellow)}
+.hero p{font-size:18px;opacity:.94;max-width:640px;margin:0 auto 26px}
+.btn{display:inline-block;background:var(--yellow);color:#1A2027;font-weight:900;padding:14px 30px;border-radius:99px;text-decoration:none;font-size:17px;border:none;cursor:pointer}
+.btn:hover{filter:brightness(1.05)}
+.btn.ghost{background:transparent;color:#fff;border:2px solid #fff;margin-left:10px}
+.hero.meta{margin-top:22px;font-size:14px;opacity:.88}
+.hero.stats{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin-top:26px}
+.hero.stats div{text-align:center}
+.hero.stats b{font-size:28px;display:block;color:var(--yellow)}
+.hero.stats span{font-size:13px;opacity:.85}
+section{max-width:1100px;margin:0 auto;padding:64px 20px}
+h2{font-family:"Noto Serif TC",serif;font-size:32px;text-align:center;margin-bottom:6px}
+.sub{text-align:center;color:#7a8698;margin-bottom:34px}
+.filters{text-align:center;margin-bottom:26px}
+.filters button{border:2px solid var(--blue);background:#fff;color:var(--blue);border-radius:99px;padding:9px 20px;margin:4px;font-size:15px;font-weight:700;cursor:pointer}
+.filters button.active,.filters button:hover{background:var(--blue);color:#fff}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.course{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.course.pic{height:110px;display:flex;align-items:center;justify-content:center;font-size:52px;background:linear-gradient(135deg,#E3ECFA,#FFF6D6)}
+.course.body{padding:16px 18px}
+.course h3{font-size:18px}
+.course p{font-size:14px;color:#6a7688;margin:6px 0 10px;min-height:66px}
+.course ul{font-size:13px;color:#6a7688;margin:0 0 10px 18px}
+.price{font-weight:900;color:var(--blue);font-size:19px}
+.price s{color:#b0a294;font-size:13px;font-weight:400;margin-left:6px}
+.badge{display:inline-block;background:var(--green);color:#fff;font-size:12px;border-radius:4px;padding:1px 7px;margin-left:6px}
+.tool{background:var(--blue);color:#fff;border-radius:20px;padding:34px 28px}
+.tool h2{color:#fff}
+.tool.sub{color:#cfdcf0}
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.tool label{display:block;font-size:14px;margin:14px 0 6px;color:#FFE9A8}
+.tool select,.tool input[type=number]{width:100%;padding:12px;border-radius:10px;border:none;font-size:16px}
+.tool.chips{display:flex;flex-wrap:wrap;gap:8px}
+.tool.chips button{padding:9px 16px;border-radius:99px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer;font-weight:700}
+.tool.chips button.sel{background:var(--yellow);color:#1A2027;border-color:var(--yellow)}
+.result{background:#F6F9FF;color:var(--dark);border-radius:14px;padding:20px}
+.result h3{font-size:18px;margin-bottom:8px}
+.result.big{font-size:30px;font-weight:900;color:var(--blue)}
+.result p{font-size:15px}
+.result.note{font-size:13px;color:#8a7a6a;margin-top:8px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;text-align:center}
+.step.n{width:52px;height:52px;border-radius:50%;background:var(--blue);color:#fff;font-size:24px;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.step h3{font-size:17px;margin-bottom:6px}
+.step p{font-size:14px;color:#6a7688}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.member{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;text-align:center}
+.avatar{width:84px;height:84px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:38px;background:#E3ECFA}
+.member h3{font-size:19px}
+.member.role{color:var(--blue);font-weight:700;font-size:14px;margin:2px 0 8px}
+.member p{font-size:14px;color:#6a7688;text-align:left}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.review{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+.stars{color:#D9A441;font-size:19px;letter-spacing:2px}
+.review p{font-size:15px;margin:10px 0}
+.review.who{font-size:13px;color:#8a7a6a}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px}
+.faq summary{font-weight:700;cursor:pointer;font-size:16px}
+.faq p{margin-top:8px;font-size:15px;color:#5a6577}
+form.book{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px 26px;max-width:720px;margin:0 auto}
+form.book.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form.book label{display:block;font-size:14px;font-weight:700;margin:12px 0 5px}
+form.book input,form.book select,form.book textarea{width:100%;padding:12px;border:1.5px solid #ddd;border-radius:10px;font-size:16px;font-family:inherit}
+#msgBox{white-space:pre-wrap;background:#F6F9FF;border:1.5px dashed var(--blue);border-radius:12px;padding:18px;margin-top:18px;font-size:15px;display:none}
+.copy-btn{margin-top:12px;background:var(--green);color:#fff;border:none;border-radius:99px;padding:12px 26px;font-size:16px;font-weight:700;cursor:pointer;display:none}
+#copyTip{color:var(--green);font-weight:700;margin-left:10px;display:none}
+footer{background:var(--dark);color:#cfc4b8;text-align:center;padding:36px 20px 110px;font-size:14px}
+footer strong{color:#fff}
+.mobile-bar{display:none}
+@media(max-width:768px){
+nav{display:none}
+.tool-grid{grid-template-columns:1fr}
+form.book.row{grid-template-columns:1fr}
+section{padding:48px 16px}
+.mobile-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:300;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:10px}
+.mobile-bar a{flex:1;text-align:center;padding:13px 0;border-radius:99px;font-weight:900;text-decoration:none;font-size:16px}
+.mobile-bar.call{background:#fff;border:2px solid var(--blue);color:var(--blue)}
+.mobile-bar.book{background:var(--blue);color:#fff}
+}
+</style>
+</head>
+<body>
+<div class="demo-bar"><span>DEMO</span>本頁為示範網站，店名、價目、地點與評價皆為假設內容</div>
+<header>
+<div class="logo">安駕駕訓班<small>ANJIA DRIVING SCHOOL・學車・考照</small></div>
+<nav><a href="#courses">課程價目</a><a href="#tool">費用試算</a><a href="#team">教練團隊</a><a href="#reviews">評價</a><a href="#faq">常見問題</a><a href="#book">預約報名</a></nav>
+</header>
+
+<section class="hero" style="max-width:none">
+<span class="tag">台北・示範場地｜原場地考照・教練一對一</span>
+<h1>第一次學開車<br><em>就一次考過</em></h1>
+<p>手排自排都教、原場地考照、教練全程一對一陪練——從完全不會，到安心上路，我們陪你走完每一步。</p>
+<a class="btn" href="#book">預約免費諮詢</a>
+<a class="btn ghost" href="#courses">看看課程</a>
+<div class="stats">
+<div><b>96%</b><span>學員一次考取率（示範）</span></div>
+<div><b>35 天</b><span>平均取得駕照天數（示範）</span></div>
+<div><b>12 位</b><span>專任教練・一對一教學</span></div>
+</div>
+<div class="meta">上課時間 08:00–21:00（全年無休，國定假日照常）｜免費接駁・示範站點</div>
+</section>
+
+<section id="courses">
+<h2>課程與價目</h2>
+<p class="sub">依品類瀏覽，點分類只顯示該類課程</p>
+<div class="filters" id="filters">
+<button class="active" data-cat="all">全部課程</button>
+<button data-cat="car">汽車課程</button>
+<button data-cat="moto">機車課程</button>
+<button data-cat="extra">加值課程</button>
+</div>
+<div class="menu-grid" id="menuGrid">
+<div class="course" data-cat="car"><div class="pic">🚗</div><div class="body"><h3>汽車・自排保證班</h3><p>最受歡迎的入門班，學科＋術科完整 35 小時，原場地考照，筆試＋路考輔導全包。<span class="badge">最熱門</span></p><ul><li>學科 6 小時＋術科 29 小時</li><li>原場地考照，免換場緊張</li><li>未通過免費再練 5 小時</li></ul><div class="price">NT$ 13,500</div></div></div>
+<div class="course" data-cat="car"><div class="pic">🚙</div><div class="body"><h3>汽車・手排保證班</h3><p>想開手排車、或未來要開貨車的學員首選，離合器與換檔手感一步步練到會。</p><ul><li>學科 6 小時＋術科 29 小時</li><li>手排專用教練車</li><li>未通過免費再練 5 小時</li></ul><div class="price">NT$ 14,500</div></div></div>
+<div class="course" data-cat="car"><div class="pic">🛣️</div><div class="body"><h3>汽車・道路駕駛加強班</h3><p>已有駕照但不敢上路？教練陪你開上真實道路，練停車、變換車道與高速公路。</p><ul><li>一對一實車道路駕駛 10 小時</li><li>可指定練停車或高速公路</li><li>自備車或教練車皆可</li></ul><div class="price">NT$ 8,000／10 小時</div></div></div>
+<div class="course" data-cat="car"><div class="pic">🌙</div><div class="body"><h3>汽車・夜間／假日班</h3><p>上班族專屬，平日晚上與週末開課，進度自己排，不用請假也能學車。</p><ul><li>與保證班相同課綱</li><li>夜間 18:00–21:00／假日全天</li><li>線上預約練車時段</li></ul><div class="price">NT$ 14,000</div></div></div>
+<div class="course" data-cat="moto"><div class="pic">🏍️</div><div class="body"><h3>機車・普通重型考照班</h3><p>白牌機車考照全包，筆試題庫＋場內術科一次練好，3 週可考照。<span class="badge">3 週取照</span></p><ul><li>學科 6 小時＋術科 10 小時</li><li>原場地考照</li><li>含安全駕駛課程 3 小時</li></ul><div class="price">NT$ 4,500</div></div></div>
+<div class="course" data-cat="moto"><div class="pic">🛵</div><div class="body"><h3>機車・輕型考照班</h3><p>50cc 輕型機車考照班，適合只騎短程代步的學員，課程最精簡、取照最快。</p><ul><li>學科 4 小時＋術科 6 小時</li><li>原場地考照</li><li>含安全駕駛課程</li></ul><div class="price">NT$ 3,200</div></div></div>
+<div class="course" data-cat="moto"><div class="pic">🏍️</div><div class="body"><h3>機車・大型重機班</h3><p>紅黃牌大型重機考照，檔車操作＋重車平衡全程一對一指導，安全第一。</p><ul><li>學科 6 小時＋術科 20 小時</li><li>大型重機專用教練車</li><li>含道路安全實務</li></ul><div class="price">NT$ 12,000</div></div></div>
+<div class="course" data-cat="extra"><div class="pic">📝</div><div class="body"><h3>筆試題庫衝刺班</h3><p>筆試總是差一點？題庫逐題講解＋模擬考 5 回，考前一週衝刺最有效。</p><ul><li>題庫講解 4 小時＋模擬考</li><li>線上題庫帳號 30 天</li></ul><div class="price">NT$ 1,500</div></div></div>
+<div class="course" data-cat="extra"><div class="pic">🔁</div><div class="body"><h3>考照補考加強班</h3><p>上次沒考過別灰心，針對扣分項目加強練習，補考一次就過。</p><ul><li>弱項診斷＋術科 5 小時</li><li>可單買時數 NT$600／小時</li></ul><div class="price">NT$ 3,000／5 小時</div></div></div>
+<div class="course" data-cat="extra"><div class="pic">👨‍👩‍👧</div><div class="body"><h3>親子／長輩安心班</h3><p>陪長輩學車、幫孩子挑駕訓班？教練耐心加倍、進度放慢，家屬可陪同觀課。</p><ul><li>進度彈性、家屬可陪同</li><li>教練耐心評比最高</li></ul><div class="price">NT$ 14,500 起</div></div></div>
+</div>
+</section>
+
+<section id="tool">
+<div class="tool">
+<h2>🧮 考照費用 × 學車時數試算</h2>
+<p class="sub">選駕照種類與班別、再加購時數，馬上算出總費用與總學車時數，結果可直接帶進報名表單</p>
+<div class="tool-grid">
+<div>
+<label>駕照種類</label>
+<select id="licenseType">
+<option value="13500|35|汽車自排保證班">汽車・自排保證班 NT$13,500・35 小時</option>
+<option value="14500|35|汽車手排保證班">汽車・手排保證班 NT$14,500・35 小時</option>
+<option value="14000|35|汽車夜間／假日班">汽車・夜間／假日班 NT$14,000・35 小時</option>
+<option value="4500|16|機車普通重型班">機車・普通重型班 NT$4,500・16 小時</option>
+<option value="3200|10|機車輕型班">機車・輕型班 NT$3,200・10 小時</option>
+<option value="12000|26|機車大型重機班">機車・大型重機班 NT$12,000・26 小時</option>
+</select>
+<label>加購練車時數（術科，每小時 NT$600）</label>
+<input type="number" id="extraHours" min="0" max="20" value="0">
+<label>加購項目（可多選）</label>
+<div class="chips" id="extraChips">
+<button data-v="1500" data-n="筆試題庫衝刺班">筆試衝刺班 +1,500</button>
+<button data-v="8000" data-n="道路駕駛加強 10 小時">道路駕駛 +8,000</button>
+<button data-v="0" data-n="免費接駁">免費接駁 +0</button>
+</div>
+<label>每週可上課天數</label>
+<div class="chips" id="daysChips">
+<button data-v="2" class="sel">每週 2 天</button>
+<button data-v="3">每週 3 天</button>
+<button data-v="5">每週 5 天</button>
+</div>
+</div>
+<div class="result" id="calcResult">
+<h3>試算結果</h3>
+<div class="big" id="totalPrice">NT$ 13,500</div>
+<p id="calcDetail">汽車自排保證班・總學車時數 35 小時</p>
+<p id="calcSuggest">每週上課 2 天，約 5 週可完成課程並報考，平均每週約 7 小時。</p>
+<p class="note">※ 以上為示範試算，實際費用以現場報價與監理站規費為準；報名費不含體檢費與考照規費。</p>
+<button class="btn" style="margin-top:14px" onclick="bringToForm()">把試算帶進報名表單 ↓</button>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<h2>報名到取照，五個步驟</h2>
+<p class="sub">從諮詢到拿到駕照，全程有人帶著你走</p>
+<div class="steps">
+<div class="step"><div class="n">1</div><h3>免費諮詢</h3><p>填表單或來電，專員說明班別、費用與開課日，免費試聽學科一堂。</p></div>
+<div class="step"><div class="n">2</div><h3>報名體檢</h3><p>帶身分證與照片報名，專員協助安排體檢，半天就完成報名手續。</p></div>
+<div class="step"><div class="n">3</div><h3>學科＋術科</h3><p>依排定課表上課，教練一對一陪練，線上預約練車時段、進度自己掌握。</p></div>
+<div class="step"><div class="n">4</div><h3>原場地考照</h3><p>筆試＋路考都在熟悉的原場地考，考前免費模擬考一次，緊張感少一半。</p></div>
+<div class="step"><div class="n">5</div><h3>領照上路</h3><p>考過當天領照，另享道路駕駛體驗價，第一次上路教練還能陪你開。</p></div>
+</div>
+</section>
+
+<section id="team">
+<h2>教練團隊</h2>
+<p class="sub">有耐心、不罵人，是學員給我們最多的評價</p>
+<div class="team">
+<div class="member"><div class="avatar">🧑‍🏫</div><h3>張穩行</h3><div class="role">總教練・汽車組</div><p>教學 20 年、帶出逾 3,000 名學員（示範數字）。最擅長教完全零基礎的新手，口頭禪是「慢慢來，穩穩開」，學員一次考取率全班最高。</p></div>
+<div class="member"><div class="avatar">👩‍🏫</div><h3>李安平</h3><div class="role">資深教練・機車組</div><p>機車教學 12 年，專攻普通重型與大型重機。對緊張型學員特別有耐心，獨創「三步起步法」讓怕摔車的新手也能安心練車。</p></div>
+<div class="member"><div class="avatar">🧑‍🏫</div><h3>王巧手</h3><div class="role">教練・道路駕駛專長</div><p>前職業駕駛，道路經驗 15 年，專帶「有照不敢開」的學員。停車、變換車道、高速公路一次教到位，學員都說跟他開一次就敢自己上路了。</p></div>
+<div class="member"><div class="avatar">👩‍💼</div><h3>陳報到</h3><div class="role">行政專員・報名諮詢</div><p>報名、體檢、考照流程的大小事都問她就對了。會主動提醒你的上課進度與考試日期，報名後絕不讓你找不到人。</p></div>
+</div>
+</section>
+
+<section id="reviews">
+<h2>學員怎麼說</h2>
+<p class="sub">以下為示範評價，內容皆為假設</p>
+<div class="reviews">
+<div class="review"><div class="stars">★★★★★</div><p>「完全零基礎，張教練從握方向盤開始教，一次就考過！原場地考照真的差很多，練什麼考什麼。」</p><div class="who">— 林同學・大學生・汽車自排班</div></div>
+<div class="review"><div class="stars">★★★★★</div><p>「上班族只能晚上學，夜間班進度排得很彈性，線上預約練車超方便，35 天就拿到駕照了。」</p><div class="who">— 陳小姐・上班族・夜間班</div></div>
+<div class="review"><div class="stars">★★★★☆</div><p>「有駕照五年不敢開，王教練陪我開了 10 小時道路駕駛，現在每天自己開車上下班。建議有照不敢開的一定要來。」</p><div class="who">— 黃先生・道路駕駛加強班</div></div>
+<div class="review"><div class="stars">★★★★★</div><p>「女兒學機車，李教練超有耐心，媽媽我全程在旁邊看都覺得安心。筆試模擬考練五回，正式考試一次過。」</p><div class="who">— 王媽媽・陪女兒報名機車班</div></div>
+</div>
+</section>
+
+<section id="faq" class="faq">
+<h2>常見問題</h2>
+<p class="sub">費用、報名、取消與交通一次解答</p>
+<details><summary>Q1：學費包含哪些費用？還要另外付什麼？</summary><p>學費含學科、術科、教材與原場地考照輔導；另需自付體檢費約 NT$200 與監理站考照規費（汽車約 NT$250、機車約 NT$250，依監理站公告為準）。</p></details>
+<details><summary>Q2：幾歲可以報名？需要什麼證件？</summary><p>汽車須年滿 18 歲、機車普通重型須年滿 18 歲、輕型須年滿 18 歲；報名請帶身分證正本、1 吋照片 4 張，現場填寫報名表即可。</p></details>
+<details><summary>Q3：沒考過怎麼辦？要重繳學費嗎？</summary><p>不用。保證班學員未通過可免費再練 5 小時再補考；補考僅需繳監理站規費。若需更多練習，可單買時數 NT$600／小時。</p></details>
+<details><summary>Q4：報名後可以取消或改期嗎？</summary><p>開課前 7 天以上可全額退費；開課後依已上課時數比例退費，細節以報名合約為準；練車時段可於上課前一天線上改期，免費。</p></details>
+<details><summary>Q5：上課時間怎麼排？要請假嗎？</summary><p>不用請假。平日 08:00–21:00、假日全天皆可排課，夜間班 18:00–21:00 專為上班族開設，練車時段線上預約、隨排隨練。</p></details>
+<details><summary>Q6：怎麼去駕訓班？有接駁車嗎？</summary><p>有免費接駁車，定點接送示範捷運站與示範商圈（時刻表請見櫃檯公告）；開車或騎車前來，場內有免費停車位，數量充足。</p></details>
+</section>
+
+<section id="book">
+<h2>預約報名諮詢</h2>
+<p class="sub">填完表單，自動產生 LINE 訊息，複製貼到 LINE 傳給我們就完成預約</p>
+<form class="book" id="bookForm" onsubmit="return genMsg(event)">
+<div class="row">
+<div><label>姓名 *</label><input id="fName" required placeholder="例：王小美"></div>
+<div><label>電話 *</label><input id="fPhone" required placeholder="例：0912-345-678" type="tel"></div>
+</div>
+<div class="row">
+<div><label>想報名的課程 *</label><select id="fCourse"><option>汽車・自排保證班</option><option>汽車・手排保證班</option><option>汽車・夜間／假日班</option><option>汽車・道路駕駛加強班</option><option>機車・普通重型班</option><option>機車・輕型班</option><option>機車・大型重機班</option></select></div>
+<div><label>希望開課月份</label><select id="fMonth"><option>本月</option><option>下個月</option><option>再下個月</option><option>還不確定，先諮詢</option></select></div>
+</div>
+<div class="row">
+<div><label>每週可上課天數</label><select id="fDays"><option>每週 2 天</option><option>每週 3 天</option><option>每週 5 天</option></select></div>
+<div><label>有無駕駛經驗</label><select id="fExp"><option>完全沒開過</option><option>有開過一點點</option><option>有駕照，想加強道路駕駛</option></select></div>
+</div>
+<label>備註（接駁需求、特殊時段等）</label>
+<textarea id="fNote" rows="3" placeholder="例：需要接駁、只能晚上上課"></textarea>
+<label>試算結果（由上方工具帶入，可自行修改）</label>
+<input id="fCalc" placeholder="尚未試算，可先使用上方費用試算">
+<div style="text-align:center;margin-top:20px"><button class="btn" type="submit" style="border:none">產生 LINE 報名訊息</button></div>
+<div id="msgBox"></div>
+<button type="button" class="copy-btn" id="copyBtn" onclick="copyMsg()">一鍵複製訊息</button><span id="copyTip">✓ 已複製！貼到 LINE 傳給我們吧</span>
+</form>
+</section>
+
+<footer>
+<strong>安駕駕訓班 ANJIA DRIVING SCHOOL（示範班）</strong><br>
+示範地址：台北市示範區示範路 200 號｜示範電話：02-8666-0000<br>
+上課時間 08:00–21:00（全年無休）｜免費接駁・原場地考照<br><br>
+※ 本頁為一頁式網站示範作品，店名、價目、地點、電話與評價皆為假設內容，非真實店家資訊；正式使用前請更換為真實資料。
+</footer>
+
+<div class="mobile-bar">
+<a class="call" href="tel:0286660000">📞 打電話</a>
+<a class="book" href="#book">預約報名</a>
+</div>
+
+<script>
+let daysPerWeek=2;
+document.querySelectorAll('#filters button').forEach(b=>b.addEventListener('click',()=>{
+document.querySelectorAll('#filters button').forEach(x=>x.classList.remove('active'));
+b.classList.add('active');
+const cat=b.dataset.cat;
+document.querySelectorAll('#menuGrid.course').forEach(d=>{
+d.style.display=(cat==='all'||d.dataset.cat===cat)?'':'none';
+});
+}));
+document.querySelectorAll('#extraChips button').forEach(b=>b.addEventListener('click',()=>{b.classList.toggle('sel');calc();}));
+document.querySelectorAll('#daysChips button').forEach(b=>b.addEventListener('click',()=>{
+document.querySelectorAll('#daysChips button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');
+daysPerWeek=parseInt(b.dataset.v);calc();
+}));
+document.getElementById('licenseType').addEventListener('change',calc);
+document.getElementById('extraHours').addEventListener('input',calc);
+function calc(){
+const parts=document.getElementById('licenseType').value.split('|');
+const base=parseInt(parts[0]), baseHours=parseInt(parts[1]), name=parts[2];
+const eh=Math.max(0,Math.min(20,parseInt(document.getElementById('extraHours').value)||0));
+let extra=0, names=[];
+document.querySelectorAll('#extraChips.sel').forEach(b=>{extra+=parseInt(b.dataset.v);if(parseInt(b.dataset.v)>0)names.push(b.dataset.n);});
+const total=base+eh*600+extra;
+const hours=baseHours+eh;
+const weeks=Math.ceil(hours/(daysPerWeek*2));
+document.getElementById('totalPrice').textContent='NT$ '+total.toLocaleString();
+document.getElementById('calcDetail').textContent=name+'・總學車時數 '+hours+' 小時（課程 '+baseHours+' 小時＋加購 '+eh+' 小時）'+(names.length?'，加購：'+names.join('、'):'');
+document.getElementById('calcSuggest').textContent='每週上課 '+daysPerWeek+' 天，約 '+weeks+' 週可完成課程並報考，平均每週約 '+(daysPerWeek*2)+' 小時。加購練車每小時 NT$600。';
+window._calcText=name+'，總費用 NT$ '+total.toLocaleString()+'，總時數 '+hours+' 小時，約 '+weeks+' 週完成'+(names.length?'（加購：'+names.join('、')+'）':'');
+return total;
+}
+calc();
+function bringToForm(){
+calc();
+document.getElementById('fCalc').value=window._calcText||'';
+const sel=document.getElementById('fCourse');
+const name=document.getElementById('licenseType').value.split('|')[2];
+for(let i=0;i<sel.options.length;i++){if(sel.options[i].textContent.indexOf(name.split('・')[1]||name)>=0||sel.options[i].textContent===name){sel.selectedIndex=i;break;}}
+document.getElementById('fDays').value='每週 '+daysPerWeek+' 天';
+document.getElementById('book').scrollIntoView({behavior:'smooth'});
+}
+function genMsg(e){
+e.preventDefault();
+const msg='\n姓名：'+document.getElementById('fName').value+'\n電話：'+document.getElementById('fPhone').value+'\n課程：'+document.getElementById('fCourse').value+'\n開課月份：'+document.getElementById('fMonth').value+'\n每週可上課：'+document.getElementById('fDays').value+'\n駕駛經驗：'+document.getElementById('fExp').value+'\n試算：'+(document.getElementById('fCalc').value||'未試算')+'\n備註：'+(document.getElementById('fNote').value||'無')+'\n（示範訊息，請複製貼到 LINE 傳送）';
+const box=document.getElementById('msgBox');
+box.textContent=msg; box.style.display='block';
+document.getElementById('copyBtn').style.display='inline-block';
+window._msg=msg;
+box.scrollIntoView({behavior:'smooth',block:'center'});
+return false;
+}
+function copyMsg(){
+const done=()=>{document.getElementById('copyTip').style.display='inline';document.getElementById('copyBtn').textContent='✓ 已複製';setTimeout(()=>{document.getElementById('copyTip').style.display='none';document.getElementById('copyBtn').textContent='一鍵複製訊息';},2500);};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(window._msg||'').then(done).catch(()=>fallbackCopy(done));}
+else fallbackCopy(done);
+}
+function fallbackCopy(done){
+const t=document.createElement('textarea');t.value=window._msg||'';document.body.appendChild(t);t.select();
+try{document.execCommand('copy');done();}catch(e){}
+document.body.removeChild(t);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>骰子咖啡 Dice & Beans｜桌遊咖啡店（示範）</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans TC','Microsoft JhengHei',PingFangTC,sans-serif;color:#222;line-height:1.7;background:#fff}
+.demo-bar{background:#b91c1c;color:#fff;text-align:center;padding:8px 12px;font-size:14px;font-weight:700;letter-spacing:1px;position:sticky;top:0;z-index:99}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.hero{padding:64px 20px 56px;text-align:center;color:#fff}
+header.hero h1{font-size:42px;letter-spacing:2px;margin-bottom:10px}
+header.hero.tag{font-size:19px;opacity:.95;margin-bottom:8px}
+header.hero.sub{font-size:15px;opacity:.85;max-width:640px;margin:0 auto 24px}
+.btn{display:inline-block;padding:13px 30px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;border:none}
+.btn-gold{background:#c9a227;color:#1a1a1a}
+.btn-dark{background:#123;color:#fff}
+.btn-line{background:#06c755;color:#fff}
+section{padding:56px 0}
+section h2{font-size:28px;text-align:center;margin-bottom:6px}
+section.lead{text-align:center;color:#666;margin-bottom:28px;font-size:15px}
+.filters{text-align:center;margin-bottom:24px}
+.filters button{padding:9px 20px;margin:4px;border-radius:999px;border:1.5px solid #ccc;background:#fff;cursor:pointer;font-size:15px}
+.filters button.active{background:#123;color:#fff;border-color:#123}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.card{border:1px solid #e5e5e5;border-radius:14px;padding:22px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.card h3{font-size:19px;margin-bottom:6px}
+.card.price{font-size:20px;font-weight:800;color:#b91c1c;margin:8px 0}
+.card.tagchip{display:inline-block;font-size:12px;background:#eef2f7;border-radius:999px;padding:3px 10px;margin-bottom:8px;color:#345}
+.toolbox{background:#f7f5ef;border:1px solid #e8e0cc;border-radius:16px;padding:28px;max-width:760px;margin:0 auto}
+.toolbox label{display:block;font-weight:700;margin:14px 0 5px}
+.toolbox input,.toolbox select,.toolbox textarea{width:100%;padding:11px 12px;border:1px solid #ccc;border-radius:8px;font-size:16px}
+.toolbox.result{margin-top:18px;background:#fff;border-radius:10px;padding:18px;border-left:5px solid #c9a227;display:none}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.step{border-radius:14px;padding:22px;text-align:center;background:#f7f7f7}
+.step.num{font-size:34px;font-weight:900;color:#c9a227}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.person{border:1px solid #e5e5e5;border-radius:14px;padding:22px;text-align:center}
+.person.avatar{width:84px;height:84px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:34px;color:#fff;font-weight:800}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.review{border:1px solid #e5e5e5;border-radius:14px;padding:22px;background:#fffdf5}
+.review.stars{color:#e8a100;font-size:18px;letter-spacing:2px}
+.faq details{border:1px solid #e5e5e5;border-radius:10px;padding:16px 18px;margin-bottom:10px;background:#fff}
+.faq summary{font-weight:700;cursor:pointer;font-size:16px}
+.faq p{margin-top:8px;color:#555}
+form.book{max-width:640px;margin:0 auto}
+form.book label{display:block;font-weight:700;margin:12px 0 4px}
+form.book input,form.book select,form.book textarea{width:100%;padding:11px 12px;border:1px solid #ccc;border-radius:8px;font-size:16px}
+#msgBox{white-space:pre-wrap;background:#f0fdf4;border:1px solid #86efac;border-radius:10px;padding:18px;margin-top:18px;display:none;font-size:15px}
+footer{background:#1a1a1a;color:#ccc;text-align:center;padding:32px 20px;font-size:14px}
+footer b{color:#fff}
+.mobile-bar{display:none}
+@media(max-width:640px){
+header.hero h1{font-size:30px}
+section{padding:40px 0}
+body{padding-bottom:64px}
+.mobile-bar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:98;background:#fff;border-top:1px solid #ddd}
+.mobile-bar a{flex:1;text-align:center;padding:14px 0;font-weight:700;text-decoration:none;font-size:16px}
+.mobile-bar a.call{background:#fff;color:#123}
+.mobile-bar a.book{background:#123;color:#fff}
+}
+</style><style>html,body{overflow-x:hidden}</style>
+</head>
+<body>
+<div class="demo-bar">⚠ DEMO 示範網站 — 本站所有店名、價目、地點與評價皆為示範假設，非真實店家</div>
+<header class="hero" style="background:linear-gradient(135deg,#5b3a1e,#8a5a2b)"><div class="wrap"><h1>骰子咖啡 Dice &amp; Beans</h1><p class="tag">一杯咖啡的時間，玩一場好遊戲</p>
+<p class="sub">600 多款桌遊任你玩，店員就是你的遊戲嚮導。第一次來不知道玩什麼？交給我們，十分鐘幫你找到今晚的最愛。</p>
+<a class="btn" style="background:#fff;color:#5b3a1e" href="#tool">測測今晚玩什麼 →</a> <a class="btn btn-gold" href="#booking">預約包廂座位</a></div></header>
+<div class="wrap">
+<section><h2>遊戲與餐點</h2><p class="lead">入場費每人 NT$150，可全額折抵餐飲；包廂低消另計</p>
+<div class="filters">
+<button class="active" onclick="filterCards('all',this)">全部</button>
+<button onclick="filterCards('party',this)">派對遊戲</button>
+<button onclick="filterCards('strategy',this)">策略遊戲</button>
+<button onclick="filterCards('coop',this)">合作遊戲</button>
+<button onclick="filterCards('family',this)">家庭／親子</button>
+<button onclick="filterCards('food',this)">餐點飲品</button>
+</div><div class="grid" id="grid"><div class="card" data-cat="party"><span class="tagchip">派對遊戲</span><h3>阿瓦隆</h3><p>5–10 人・陣營推理，說謊與抓鬼的經典。</p><div class="price">場地費含玩</div><button class="btn btn-dark" style="padding:9px 18px;font-size:14px" onclick="pickItem('阿瓦隆')">選這個，帶入表單</button></div><div class="card" data-cat="party"><span class="tagchip">派對遊戲</span><h3>誰是臥底</h3><p>4–12 人・一句話就露餡的爆笑派對 game。</p><div class="price">場地費含玩</div><button class="btn btn-dark" style="padding:9px 18px;font-size:14px" onclick="pickItem('誰是臥底')">選這個，帶入表單</button></div><div class="card" data-cat="party"><span class="tagchip">派對遊戲</span><h3>妙語說書人</h3><p>3–6 人・用一句話猜畫，最有想像力的遊戲。</p><div class="price">場地費含玩</div><button class="btn btn-dark" style="padding:9px 18px;font-size:14px" onclick="pickItem('妙語說書人')">選這個，帶入表單</button></div><div class="card" data-cat="strategy"><span class="tagchip">策略遊戲</span><h3>卡坦島</h3><p>3–4 人・交易、建設、搶資源，新手策略首選。</p><div class="price">場地費含玩</div><button class="btn btn-dark" style="padding:9px 18px;font-size:14px" onclick="pickItem('卡坦島')">選這個，帶入表單</button></div><div class="card" data-cat="strategy"><span class="tagchip">策略遊戲</span><h3>璀璨寶石</h3><p>2–4 人・輕策略入門，寶石收集超紓壓。</p><div class="price">場地費含玩</div><button class="btn btn-dark" style="padding:9px 18px;font-size:14px" onclick="pickItem('璀璨寶石')">選這個，帶入表單</button></div><div class="card" data-cat="strategy"><span class="tagchip">策略遊戲</span><h3>冷戰熱鬥</h3><p>2 人・雙人對決經典，適合想認真一場的你。</p><div class="price">場地費含玩</div><button class="btn btn-dark" style="padding:9px 18px;font-size:14px" onclick="pickItem('冷戰熱鬥')">選這個，帶入表單</button></div><div class="card" data-cat="coop"><span class="tagchip">合作遊戲</span><h3>瘟疫危機</h3><p>2–4 人・一起拯救世界，輸了也很有感情。</p><div class="price">場地費含玩</div><button class="btn btn-dark" style="padding:9px 18px;font-size:14px" onclick="pickItem('瘟疫危機')">選這個，帶入表單</button></div><div class="card" data-cat="coop"><span class="tagchip">合作遊戲</span><h3>花火</h3><p>2–5 人・不能看自己的牌，靠隊友提示通關。</p><div class="price">場地費含玩</div><button class="btn btn-dark" style="padding:9px 18px;font-size:14px" onclick="pickItem('花火')">選這個，帶入表單</button></div><div class="card" data-cat="family"><span class="tagchip">家庭／親子</span><h3>德國心臟病</h3><p>2–6 人・眼明手快按鈴，小朋友的最愛。</p><div class="price">場地費含玩</div><button class="btn btn-dark" style="padding:9px 18px;font-size:14px" onclick="pickItem('德國心臟病')">選這個，帶入表單</button></div><div class="card" data-cat="family"><span class="tagchip">家庭／親子</span><h3>動物疊疊樂</h3><p>2–4 人・疊越高越刺激，親子同樂零門檻。</p><div class="price">場地費含玩</div><button class="btn btn-dark" style="padding:9px 18px;font-size:14px" onclick="pickItem('動物疊疊樂')">選這個，帶入表單</button></div><div class="card" data-cat="food"><span class="tagchip">餐點</span><h3>手沖咖啡（單品豆）</h3><p>當日單品豆，店員現沖，附一小塊餅乾。</p><div class="price">NT$150</div><button class="btn btn-dark" style="padding:9px 18px;font-size:14px" onclick="pickItem('手沖咖啡（單品豆）')">選這個，帶入表單</button></div><div class="card" data-cat="food"><span class="tagchip">餐點</span><h3>蜂蜜拿鐵</h3><p>在地小農蜂蜜＋鮮奶，店內人氣第一。</p><div class="price">NT$160</div><button class="btn btn-dark" style="padding:9px 18px;font-size:14px" onclick="pickItem('蜂蜜拿鐵')">選這個，帶入表單</button></div><div class="card" data-cat="food"><span class="tagchip">餐點</span><h3>骰子鬆餅拼盤</h3><p>現烤鬆餅＋水果＋冰淇淋，兩人分享剛剛好。</p><div class="price">NT$220</div><button class="btn btn-dark" style="padding:9px 18px;font-size:14px" onclick="pickItem('骰子鬆餅拼盤')">選這個，帶入表單</button></div><div class="card" data-cat="food"><span class="tagchip">餐點</span><h3>炸物拼盤</h3><p>雞塊、薯條、洋蔥圈，玩遊戲的最佳隊友。</p><div class="price">NT$260</div><button class="btn btn-dark" style="padding:9px 18px;font-size:14px" onclick="pickItem('炸物拼盤')">選這個，帶入表單</button></div><div class="card" data-cat="food"><span class="tagchip">飲品</span><h3>水果茶（壺）</h3><p>一壺兩人份，玩久了慢慢喝。</p><div class="price">NT$180</div><button class="btn btn-dark" style="padding:9px 18px;font-size:14px" onclick="pickItem('水果茶（壺）')">選這個，帶入表單</button></div></div></section>
+
+<section id="tool"><h2>今晚玩什麼？選遊戲測驗</h2><p class="lead">三個問題，店員幫你挑今晚的第一款遊戲</p>
+<div class="toolbox">
+<label>1. 今晚幾個人？</label><select id="q1"><option value="2">2 個人</option><option value="small">3–4 個人</option><option value="big">5 人以上</option></select>
+<label>2. 今天想玩什麼感覺？</label><select id="q2"><option value="laugh">笑到肚子痛</option><option value="think">動腦認真一場</option><option value="chill">輕鬆聊天慢慢玩</option></select>
+<label>3. 有小朋友同行嗎？</label><select id="q3"><option value="no">沒有</option><option value="yes">有，小朋友一起玩</option></select>
+<button class="btn btn-gold" style="width:100%;margin-top:18px" onclick="pickGame()">幫我選一款</button>
+<div class="result" id="tResult"></div></div></section>
+
+<section><h2>來店流程</h2><p class="lead">第一次來也不用緊張，跟著走就對了</p><div class="steps">
+<div class="step"><div class="num">1</div><h3>進門報到</h3><p>櫃檯登記人數，入場費可折抵餐飲。</p></div>
+<div class="step"><div class="num">2</div><h3>店員推薦</h3><p>說說人數與喜好，店員幫你挑第一款。</p></div>
+<div class="step"><div class="num">3</div><h3>教學開局</h3><p>規則店員教到會，不用自己看說明書。</p></div>
+<div class="step"><div class="num">4</div><h3>邊玩邊吃</h3><p>咖啡鬆餅隨時加點，玩累了換下一款。</p></div>
+<div class="step"><div class="num">5</div><h3>結帳道別</h3><p>櫃檯結帳，喜歡的遊戲也能現場帶回家。</p></div></div></section>
+
+<section><h2>我們的店員嚮導</h2><p class="lead">每個人都能背出 100 款以上遊戲的規則</p><div class="team">
+<div class="person"><div class="avatar" style="background:#5b3a1e">阿</div><h3>阿骰 店長</h3><p>桌遊年資 10 年｜最愛策略遊戲<br>「不會玩沒關係，我教到你贏一場為止。」</p></div>
+<div class="person"><div class="avatar" style="background:#c96f2e">小</div><h3>小莓 遊戲嚮導</h3><p>派對遊戲專家｜主持過 200 場以上包場<br>最會帶氣氛，冷場交給她就對了。</p></div>
+<div class="person"><div class="avatar" style="background:#2e7d6b">阿</div><h3>阿哲 咖啡師</h3><p>手沖咖啡冠軍學徒｜也是重度桌遊迷<br>點手沖就順便問他今天推薦哪一款。</p></div></div></section>
+
+<section><h2>客人怎麼說</h2><div class="reviews">
+<div class="review"><div class="stars">★★★★★</div><p>「第一次玩桌遊完全不會，店員超有耐心，教完阿瓦隆還幫我們主持，整晚笑到不行。」</p><p>— 陳小姐，第一次來的新手</p></div>
+<div class="review"><div class="stars">★★★★★</div><p>「公司包場 20 個人，小莓帶的破冰遊戲讓平常不講話的同事都聊起來了，老闆說明年還要來。」</p><p>— 王先生，公司包場客戶</p></div>
+<div class="review"><div class="stars">★★★★★</div><p>「帶小孩來玩動物疊疊樂，他玩到不想回家。鬆餅也很好吃，假日親子首選。」</p><p>— 林媽媽，親子客</p></div>
+<div class="review"><div class="stars">★★★★☆</div><p>「遊戲種類真的很多，冷戰熱鬥打了兩小時很過癮。假日晚上建議先預約，現場常客滿。」</p><p>— 張先生，策略遊戲玩家</p></div></div></section>
+<section class="faq"><h2>常見問題</h2><p class="lead">先看這裡，八成問題都有答案</p><details><summary>入場費怎麼算？</summary><p>每人 NT$150，可全額折抵當日餐飲消費；12 歲以下小朋友入場費 NT$100。</p></details><details><summary>一定要預約嗎？</summary><p>平日可以直接來，週五晚上與假日建議先預約，包廂一定要預約。</p></details><details><summary>不會玩桌遊可以來嗎？</summary><p>非常歡迎！店員會依人數與喜好推薦並教學，完全不用先做功課。</p></details><details><summary>可以包場辦活動嗎？</summary><p>可以。20 人以上包場有專屬方案，含主持人與餐點套餐，請提前一週預約。</p></details><details><summary>遊戲可以買回家嗎？</summary><p>可以。店內販售區有 200 多款熱門遊戲，現場買比網購多一份店員的推薦。</p></details><details><summary>有停車位嗎？交通方便嗎？</summary><p>示範地址：台北市大安區某巷弄 2 樓（示範假設）。附近有收費停車場，捷運站步行約 8 分鐘；騎車可停巷口機車格。</p></details></section>
+<section id="booking"><h2>預約 / 諮詢表單</h2><p class="lead">填完按「產生 LINE 訊息」，複製後貼到 LINE 就能傳給我們</p>
+<form class="book" id="bookForm" onsubmit="return genMsg(event)">
+<label>姓名 *</label><input id="fName" required placeholder="請輸入姓名">
+<label>電話 *</label><input id="fPhone" required inputmode="tel" placeholder="例：0912-345-678">
+<label>想了解 / 預約的項目</label><select id="fItem"><option>預約一般座位</option><option>預約包廂（4–8 人）</option><option>公司／團體包場</option><option>生日派對包場</option><option>親子遊戲時段</option><option>其他，請在備註說明</option></select>
+<label>希望聯繫日期</label><input id="fDate" type="date">
+<label>備註</label><textarea id="fNote" rows="3" placeholder="想補充的事，例如：希望晚上聯繫、已有保單想檢視…"></textarea>
+<label>試算 / 測驗結果（由上方工具自動帶入，也可手動修改）</label><input id="fTool" readonly placeholder="先使用上方互動工具，結果會自動帶到這裡">
+<br><br><button class="btn btn-line" type="submit" style="width:100%">產生 LINE 訊息</button>
+</form>
+<div id="msgBox"></div>
+<div style="text-align:center;margin-top:12px"><button class="btn btn-dark" id="copyBtn" style="display:none" onclick="copyMsg()">一鍵複製訊息</button> <span id="copiedTip" style="color:#15803d;font-weight:700"></span></div>
+</section>
+<script>
+function genMsg(e){e.preventDefault();
+const n=document.getElementById('fName').value.trim(),p=document.getElementById('fPhone').value.trim();
+const it=document.getElementById('fItem').value,d=document.getElementById('fDate').value;
+const note=document.getElementById('fNote').value.trim(),tool=document.getElementById('fTool').value.trim();
+const msg='\n姓名：'+n+'\n電話：'+p+'\n項目：'+it+'\n希望日期：'+(d||'未指定')+'\n試算/測驗結果：'+(tool||'無')+'\n備註：'+(note||'無');
+document.getElementById('msgBox').textContent=msg;document.getElementById('msgBox').style.display='block';
+document.getElementById('copyBtn').style.display='inline-block';document.getElementById('copiedTip').textContent='';
+document.getElementById('msgBox').scrollIntoView({behavior:'smooth'});return false;}
+function copyMsg(){const t=document.getElementById('msgBox').textContent;
+if(navigator.clipboard){navigator.clipboard.writeText(t).then(()=>{document.getElementById('copiedTip').textContent='✓ 已複製，可直接貼到 LINE';}).catch(()=>{fallbackCopy(t);});}else{fallbackCopy(t);}}
+function fallbackCopy(t){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();document.getElementById('copiedTip').textContent='✓ 已複製，可直接貼到 LINE';}
+function setToolResult(s){document.getElementById('fTool').value=s;}
+</script>
+<script>
+function filterCards(cat,btn){document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+document.querySelectorAll('#grid.card').forEach(c=>{c.style.display=(cat==='all'||c.dataset.cat===cat)?'':'none';});}
+function pickItem(name){var sel=document.getElementById('fItem');var ok=false;for(var i=0;i<sel.options.length;i++){if(sel.options[i].value===name||sel.options[i].text===name){sel.value=sel.options[i].value;ok=true;break;}}if(!ok){sel.value='其他，請在備註說明';var n=document.getElementById('fNote');if(n.value.indexOf(name)<0){n.value=(n.value?n.value+'；':'')+'想了解：'+name;}}document.getElementById('booking').scrollIntoView({behavior:'smooth'});}
+function pickGame(){const q1=document.getElementById('q1').value,q2=document.getElementById('q2').value,q3=document.getElementById('q3').value;
+let g='';
+if(q3==='yes'){g='【動物疊疊樂】或【德國心臟病】——規則簡單、反應快，小朋友一學就會，全家一起玩最開心。';}
+else if(q1==='2'&&q2==='think'){g='【冷戰熱鬥】——兩人對決經典，認真一場大約 2 小時，贏的人今晚請客。';}
+else if(q1==='big'){g='【阿瓦隆】或【誰是臥底】——人多就是要玩陣營推理，說謊與抓鬼，笑聲保證滿出來。';}
+else if(q2==='laugh'){g='【誰是臥底】——一句話就露餡，越玩越失控，適合想放鬆大笑的夜晚。';}
+else if(q2==='think'){g='【卡坦島】或【璀璨寶石】——輕鬆又有深度，邊交易邊聊天，策略新手的完美起點。';}
+else{g='【妙語說書人】或【花火】——步調輕鬆、氣氛溫暖，適合想慢慢聊、慢慢玩的夜晚。';}
+const r=document.getElementById('tResult');r.style.display='block';
+r.innerHTML='<b>今晚推薦：</b><br>'+g+'<br><small>店員到現場還會依你們的反應再換款，不合胃口隨時換！</small>';
+setToolResult('選遊戲測驗推薦：'+g);}
+</script></div>
+<footer><b>示範聲明</b><br>本站為 MONO AI 影像工作室一頁式網站示範作品（第 7 批），所有內容皆為示範假設：店名、價目、地點、人物與評價均非真實資料，正式使用前請更換為真實資訊。<br>© 2026 示範網站 Demo Site</footer>
+<div class="mobile-bar"><a class="call" href="tel:0900000000">☎ 打電話</a><a class="book" href="#booking">立即預約</a></div>
+</body></html>

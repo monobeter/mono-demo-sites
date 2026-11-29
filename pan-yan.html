@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>岩嶼攀岩館｜台北抱石・頂繩・先鋒攀岩</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans TC",-apple-system,"Microsoft JhengHei","PingFang TC",sans-serif;color:#1f2937;background:#f8f5ef;line-height:1.7;overflow-x:hidden}
+.demo-bar{background:#dc2626;color:#fff;text-align:center;padding:8px 12px;font-size:14px;font-weight:700;letter-spacing:1px}
+header{background:#334155;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50}
+header .logo{font-size:22px;font-weight:900;letter-spacing:2px}
+header .logo span{color:#e9d8a6}
+header nav a{color:#fff;text-decoration:none;margin-left:18px;font-size:15px}
+.hero{background:linear-gradient(135deg,#334155 0%,#2d6a4f 70%,#40916c 130%);color:#fff;text-align:center;padding:90px 20px 80px}
+.hero h1{font-size:44px;font-weight:900;line-height:1.25;margin-bottom:16px}
+.hero h1 span{color:#e9d8a6}
+.hero p{font-size:19px;max-width:640px;margin:0 auto 28px;color:#e2e8f0}
+.btn{display:inline-block;background:#e9d8a6;color:#1f2937;padding:14px 34px;border-radius:999px;font-weight:700;text-decoration:none;font-size:17px;border:none;cursor:pointer}
+.btn:hover{background:#d9c48a}
+.btn.ghost{background:transparent;border:2px solid #fff;margin-left:12px;color:#fff}
+section{max-width:1080px;margin:0 auto;padding:64px 20px}
+h2{font-size:30px;font-weight:900;color:#334155;text-align:center;margin-bottom:8px}
+.sub{text-align:center;color:#6b7280;margin-bottom:36px}
+.filters{text-align:center;margin-bottom:28px}
+.filters button{background:#fff;border:2px solid #2d6a4f;color:#2d6a4f;padding:8px 20px;border-radius:999px;margin:4px;cursor:pointer;font-size:15px;font-weight:700}
+.filters button.active{background:#2d6a4f;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.card{background:#fff;border-radius:16px;padding:24px;box-shadow:0 4px 16px rgba(51,65,85,.08);border-top:5px solid #2d6a4f}
+.card .tag{display:inline-block;background:#d8f3dc;color:#1b4332;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.card h3{font-size:20px;color:#334155;margin-bottom:6px}
+.card p{font-size:15px;color:#4b5563;margin-bottom:12px}
+.price{font-size:22px;font-weight:900;color:#2d6a4f}
+.price small{font-size:13px;color:#6b7280;font-weight:400}
+.quiz{background:#334155;border-radius:20px;padding:36px 28px;color:#fff}
+.quiz h2{color:#fff}
+.quiz .sub{color:#cbd5e1}
+.quiz label{display:block;font-weight:700;margin:18px 0 8px}
+.quiz .opts{display:flex;flex-wrap:wrap;gap:10px}
+.quiz .opts button{background:rgba(255,255,255,.1);color:#fff;border:2px solid rgba(255,255,255,.4);padding:10px 18px;border-radius:999px;cursor:pointer;font-size:15px}
+.quiz .opts button.sel{background:#e9d8a6;border-color:#e9d8a6;color:#1f2937}
+.quiz-result{background:#fff;color:#1f2937;border-radius:12px;padding:20px;margin-top:24px;display:none}
+.quiz-result h3{font-size:20px;margin-bottom:6px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.step{background:#fff;border-radius:16px;padding:24px;text-align:center;box-shadow:0 4px 16px rgba(51,65,85,.08)}
+.step .num{width:48px;height:48px;background:#2d6a4f;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;margin:0 auto 12px}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.member{background:#fff;border-radius:16px;padding:28px;text-align:center;box-shadow:0 4px 16px rgba(51,65,85,.08)}
+.avatar{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#334155,#2d6a4f);color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;margin:0 auto 14px}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.review{background:#fff;border-radius:16px;padding:24px;box-shadow:0 4px 16px rgba(51,65,85,.08)}
+.review .stars{color:#f59e0b;font-size:18px;letter-spacing:2px}
+.faq-item{background:#fff;border-radius:12px;margin-bottom:12px;overflow:hidden;box-shadow:0 2px 8px rgba(51,65,85,.06)}
+.faq-q{padding:18px 20px;font-weight:700;cursor:pointer;color:#334155;display:flex;justify-content:space-between}
+.faq-a{padding:0 20px 18px;color:#4b5563;display:none}
+.faq-item.open .faq-a{display:block}
+form{background:#fff;border-radius:20px;padding:32px 28px;box-shadow:0 4px 20px rgba(51,65,85,.1)}
+form label{display:block;font-weight:700;margin:14px 0 6px;color:#334155}
+form input,form select,form textarea{width:100%;padding:12px;border:2px solid #d1d5db;border-radius:10px;font-size:16px;font-family:inherit}
+form input:focus,form select:focus,form textarea:focus{border-color:#2d6a4f;outline:none}
+#lineMsg{background:#f1f5f9;border-radius:12px;padding:18px;margin-top:20px;white-space:pre-wrap;display:none;font-size:15px}
+.copy-ok{color:#15803d;font-weight:700;margin-left:10px;display:none}
+footer{background:#334155;color:#cbd5e1;text-align:center;padding:36px 20px;font-size:14px}
+.mobile-bar{display:none}
+@media(max-width:768px){
+  .hero h1{font-size:32px}
+  header nav{display:none}
+  section{padding:48px 16px}
+  .mobile-bar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:99;background:#fff;box-shadow:0 -2px 12px rgba(0,0,0,.15)}
+  .mobile-bar a{flex:1;text-align:center;padding:14px 0;font-weight:700;text-decoration:none;font-size:16px}
+  .mobile-bar a.call{color:#334155}
+  .mobile-bar a.book{background:#2d6a4f;color:#fff}
+  body{padding-bottom:52px}
+}
+</style>
+</head>
+<body>
+<div class="demo-bar">DEMO 示範網站｜本頁店名、價目、地點、評價皆為示範假設，非真實店家資訊</div>
+<header><div class="logo">岩嶼<span>攀岩館</span></div><nav><a href="#menu">票價課程</a><a href="#quiz">分級測驗</a><a href="#team">教練群</a><a href="#faq">常見問題</a><a href="#book">預約體驗</a></nav></header>
+
+<section class="hero" style="max-width:none;padding:90px 20px 80px">
+<h1>往上爬，<br>看見不一樣的<span>自己</span>。</h1>
+<p>抱石、頂繩、先鋒，一座 12 米高的室內岩牆等你挑戰。零基礎有教練手把手帶，路線每兩週更新，爬過的每條線，都是下一次的起點。</p>
+<a class="btn" href="#book">預約新手體驗</a><a class="btn ghost" href="#menu">看看票價</a>
+<p style="margin-top:22px;font-size:14px;color:#cbd5e1">營業時間 平日 12:00–22:00・假日 10:00–20:00（週二公休）｜示範地址：台北市中山區示範路 256 號 2 樓</p>
+</section>
+
+<section id="menu">
+<h2>票價與課程</h2>
+<p class="sub">點分類只看你想看的，票價皆含岩鞋租借，體驗課含教練全程指導</p>
+<div class="filters">
+<button class="active" data-filter="all">全部</button>
+<button data-filter="ticket">單次票券</button>
+<button data-filter="boulder">抱石課程</button>
+<button data-filter="rope">繩索課程</button>
+<button data-filter="kids">兒童課程</button>
+<button data-filter="member">會員方案</button>
+</div>
+<div class="grid" id="menuGrid">
+<div class="card" data-cat="ticket"><span class="tag">單次票券</span><h3>單次入場票</h3><p>全日暢爬抱石＋頂繩區，含岩鞋租借，適合偶爾來爬的朋友。</p><div class="price">NT$ 450 <small>/ 日</small></div></div>
+<div class="card" data-cat="ticket"><span class="tag">單次票券</span><h3>新手體驗課</h3><p>90 分鐘教練帶爬：安全講解、基本動作、抱石入門路線，零基礎首選。</p><div class="price">NT$ 699 <small>/ 人</small></div></div>
+<div class="card" data-cat="ticket"><span class="tag">單次票券</span><h3>雙人同行體驗</h3><p>兩人一起上新手體驗課，互相確保、一起完攀，適合情侶與好友。</p><div class="price">NT$ 1,199 <small>/ 2 人</small></div></div>
+<div class="card" data-cat="boulder"><span class="tag">抱石課程</span><h3>抱石入門班</h3><p>4 堂課學會抱石基本功：抓點、腳法、墜落姿勢，從 V0 爬到 V2。</p><div class="price">NT$ 3,600 <small>/ 4 堂</small></div></div>
+<div class="card" data-cat="boulder"><span class="tag">抱石課程</span><h3>抱石進階班</h3><p>動態動作、身體協調與路線判讀，目標 V3–V5，適合卡關想突破的岩友。</p><div class="price">NT$ 4,400 <small>/ 4 堂</small></div></div>
+<div class="card" data-cat="rope"><span class="tag">繩索課程</span><h3>頂繩確保證照班</h3><p>學會確保技術並取得館內頂繩證照，之後可自行與夥伴確保上牆。</p><div class="price">NT$ 2,800 <small>/ 2 堂</small></div></div>
+<div class="card" data-cat="rope"><span class="tag">繩索課程</span><h3>先鋒攀登班</h3><p>先鋒掛快扣、墜落練習與心理建設，通往戶外岩場的必經之路。</p><div class="price">NT$ 5,200 <small>/ 4 堂</small></div></div>
+<div class="card" data-cat="kids"><span class="tag">兒童課程</span><h3>兒童攀岩班（5–12 歲）</h3><p>從遊戲中培養勇氣與協調，教練全程陪同，家長可在休息區觀看。</p><div class="price">NT$ 3,200 <small>/ 4 堂</small></div></div>
+<div class="card" data-cat="kids"><span class="tag">兒童課程</span><h3>親子同攀體驗</h3><p>一大人一小孩一起爬，教練帶著全家完攀，假日最熱門的親子行程。</p><div class="price">NT$ 999 <small>/ 組</small></div></div>
+<div class="card" data-cat="member"><span class="tag">會員方案</span><h3>月費會員</h3><p>全月無限入場、岩鞋免費租借、課程 9 折，路線更新優先體驗。</p><div class="price">NT$ 2,200 <small>/ 月</small></div></div>
+</div>
+</section>
+
+<section id="quiz">
+<div class="quiz">
+<h2>攀岩分級測驗</h2>
+<p class="sub">回答三個問題，測出你的起點難度與適合的課程，結果會自動帶進下方預約表單</p>
+<label>1. 你的攀岩經驗？</label>
+<div class="opts" data-q="exp"><button data-v="none">完全沒爬過</button><button data-v="few">爬過幾次體驗課</button><button data-v="regular">每週固定在爬</button></div>
+<label>2. 你的體能狀況？</label>
+<div class="opts" data-q="fit"><button data-v="low">很少運動</button><button data-v="mid">有規律運動習慣</button><button data-v="high">體能很好、常練肌力</button></div>
+<label>3. 你怕高嗎？</label>
+<div class="opts" data-q="height"><button data-v="scared">很怕，站在高處會腿軟</button><button data-v="ok">有一點怕，但可以克服</button><button data-v="fine">完全不怕高</button></div>
+<div style="text-align:center;margin-top:26px"><button class="btn" onclick="calcLevel()">測我的起點等級</button></div>
+<div class="quiz-result" id="quizResult"></div>
+</div>
+</section>
+
+<section>
+<h2>從第一次進館到完攀，五個步驟</h2>
+<p class="sub">第一次來攀岩，我們這樣帶你上手</p>
+<div class="steps">
+<div class="step"><div class="num">1</div><h3>預約體驗</h3><p>線上填表預約新手體驗課，選一個你方便的時段。</p></div>
+<div class="step"><div class="num">2</div><h3>安全講解</h3><p>教練講解墜落姿勢、岩鞋穿法與場館規則，安全永遠第一。</p></div>
+<div class="step"><div class="num">3</div><h3>暖身試爬</h3><p>從最簡單的 V0 路線開始，教練在旁邊一步步帶。</p></div>
+<div class="step"><div class="num">4</div><h3>挑戰路線</h3><p>照自己的節奏往上爬，完攀第一條線的成就感會讓你上癮。</p></div>
+<div class="step"><div class="num">5</div><h3>加入岩友圈</h3><p>報名入門班、參加週五岩友之夜，爬岩從此不孤單。</p></div>
+</div>
+</section>
+
+<section id="team">
+<h2>教練群</h2>
+<p class="sub">每一位教練，都是爬過真岩壁、帶過真新手的人</p>
+<div class="team">
+<div class="member"><div class="avatar">阿岩</div><h3>周岩松｜館長・抱石主教練</h3><p>攀岩 14 年，抱石最高 V8，定線經驗豐富。最喜歡看新手完攀第一條路線時臉上的表情。</p></div>
+<div class="member"><div class="avatar">小岳</div><h3>吳岳峰｜繩索技術教練</h3><p>先鋒與確保技術專家，擁有戶外領隊資格。講解仔細到連繩結都一結一結確認，是新手最安心的一位教練。</p></div>
+<div class="member"><div class="avatar">阿晴</div><h3>蔡晴安｜兒童攀岩教練</h3><p>幼教背景出身的攀岩教練，專帶 5–12 歲孩子。把攀岩變成遊戲，孩子爬著爬著就長出勇氣。</p></div>
+</div>
+</section>
+
+<section>
+<h2>岩友怎麼說</h2>
+<div class="reviews">
+<div class="review"><div class="stars">★★★★★</div><p>「第一次爬岩超緊張，教練一直鼓勵我，完攀 V1 的那一刻真的想哭。現在每週都來報到。」</p><p><strong>— 欣怡，27 歲・上班族</strong></p></div>
+<div class="review"><div class="stars">★★★★★</div><p>「路線兩週換一次，每次來都有新鮮感。場地乾淨、岩鞋不臭，細節做得比我想像中好。」</p><p><strong>— 柏翰，31 歲・抱石愛好者</strong></p></div>
+<div class="review"><div class="stars">★★★★★</div><p>「兒子本來很怕高，上了四堂兒童班，現在會主動說要挑戰更高的牆，教練真的很會帶小孩。」</p><p><strong>— 雅婷，38 歲・學員家長</strong></p></div>
+<div class="review"><div class="stars">★★★★☆</div><p>「先鋒班教得很紮實，墜落練習一開始很可怕，但教練陪著練，練完信心整個不一樣。」</p><p><strong>— 志遠，34 歲・先鋒班學員</strong></p></div>
+</div>
+</section>
+
+<section id="faq">
+<h2>常見問題</h2>
+<div class="faq-item"><div class="faq-q">完全沒爬過，可以直接來嗎？ <span>+</span></div><div class="faq-a">可以，但建議先預約新手體驗課。教練會從安全講解與最簡單的路線帶起，90 分鐘就能讓你安全完攀第一條線。</div></div>
+<div class="faq-item"><div class="faq-q">要自備裝備嗎？ <span>+</span></div><div class="faq-a">不用，票價已含岩鞋租借，現場也有粉袋可租（NT$50 / 次）。穿著輕便運動服、記得剪指甲，就可以來爬了。</div></div>
+<div class="faq-item"><div class="faq-q">怕高的人適合攀岩嗎？ <span>+</span></div><div class="faq-a">非常適合，抱石區最高約 4.5 米，下方是厚軟墊，很多人就是來克服怕高的。教練會依你的節奏慢慢帶，不會強迫上高牆。</div></div>
+<div class="faq-item"><div class="faq-q">課程可以請假補課嗎？ <span>+</span></div><div class="faq-a">可以，4 堂課程效期 2 個月，提前 24 小時請假可免費補課一次，補課需配合其他班別空位。</div></div>
+<div class="faq-item"><div class="faq-q">報名後可以退費嗎？ <span>+</span></div><div class="faq-a">開課前 7 天可全額退費；開課後依已上堂數比例退還未上堂數費用，退費手續費 NT$200，詳細規則以報名須知為準。</div></div>
+<div class="faq-item"><div class="faq-q">附近好停車嗎？有置物空間嗎？ <span>+</span></div><div class="faq-a">館內有免費置物櫃與淋浴間；機車可停示範路路邊格，開車可停示範路公有停車場（步行約 4 分鐘）。</div></div>
+</section>
+
+<section id="book">
+<h2>預約新手體驗</h2>
+<p class="sub">填完表單，點「產生 LINE 訊息」，複製貼到 LINE 就能傳給我們</p>
+<form id="bookForm" onsubmit="return genMsg(event)">
+<label>姓名</label><input id="fName" required placeholder="例如：王小明">
+<label>電話</label><input id="fTel" required placeholder="例如：0912-345-678">
+<label>想預約的項目</label>
+<select id="fItem">
+<option>新手體驗課 NT$699 / 人</option><option>雙人同行體驗 NT$1,199 / 2 人</option><option>單次入場票 NT$450 / 日</option><option>抱石入門班 NT$3,600 / 4 堂</option><option>抱石進階班 NT$4,400 / 4 堂</option><option>頂繩確保證照班 NT$2,800 / 2 堂</option><option>先鋒攀登班 NT$5,200 / 4 堂</option><option>兒童攀岩班 NT$3,200 / 4 堂</option><option>親子同攀體驗 NT$999 / 組</option><option>月費會員 NT$2,200 / 月</option><option>其他（請寫在備註）</option>
+</select>
+<label>希望日期</label><input id="fDate" type="date">
+<label>備註（測驗結果、鞋號、人數等）</label><textarea id="fNote" rows="3" placeholder="例如：測驗結果 V0 起點，岩鞋 42 號，2 人同行"></textarea>
+<div style="text-align:center;margin-top:20px"><button class="btn" type="submit">產生 LINE 訊息</button></div>
+</form>
+<div id="lineMsg"></div>
+<div style="text-align:center;margin-top:14px"><button class="btn" id="copyBtn" style="display:none" onclick="copyMsg()">一鍵複製訊息</button><span class="copy-ok" id="copyOk">已複製！貼到 LINE 就可以傳囉</span></div>
+</section>
+
+<footer>
+<p><strong>岩嶼攀岩館</strong>｜平日 12:00–22:00・假日 10:00–20:00（週二公休）｜示範地址：台北市中山區示範路 256 號 2 樓｜示範電話：02-2700-0002</p>
+<p style="margin-top:10px">本頁為示範網站，店名、價目、地點、評價皆為示範假設內容，非真實店家資訊，正式使用前請更換為真實資料。</p>
+</footer>
+
+<div class="mobile-bar"><a class="call" href="tel:0227000002">打電話</a><a class="book" href="#book">預約體驗</a></div>
+
+<script>
+const answers={};
+document.querySelectorAll('.opts button').forEach(b=>{b.addEventListener('click',()=>{const q=b.parentElement.dataset.q;b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');answers[q]=b.dataset.v;});});
+document.querySelectorAll('.filters button').forEach(b=>{b.addEventListener('click',()=>{document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('active'));b.classList.add('active');const f=b.dataset.filter;document.querySelectorAll('#menuGrid .card').forEach(c=>{c.style.display=(f==='all'||c.dataset.cat===f)?'':'none';});});});
+function calcLevel(){
+  const exp=answers.exp, fit=answers.fit, height=answers.height;
+  if(!exp||!fit||!height){alert('請先回答三個問題喔！');return;}
+  let level='', rec='', item='', tip='';
+  if(exp==='none'){
+    level='V0 起點';
+    rec='新手體驗課（NT$699 / 人）';
+    item='新手體驗課 NT$699 / 人';
+    tip='從最簡單的 V0 路線開始，教練全程在旁邊帶，90 分鐘就能安全完攀第一條線。';
+    if(height==='scared'){tip+='怕高別擔心，先從抱石區開始爬，下方是厚軟墊，高度約 4.5 米，慢慢適應就好。';}
+  } else if(exp==='few'){
+    level='V1–V2 起點';
+    rec='抱石入門班（NT$3,600 / 4 堂）';
+    item='抱石入門班 NT$3,600 / 4 堂';
+    tip='你已經有初步感覺，入門班幫你把抓點、腳法、墜落姿勢一次打好底子，目標四堂課爬到 V2。';
+  } else {
+    if(fit==='high'){level='V4–V5 起點';rec='抱石進階班（NT$4,400 / 4 堂）';item='抱石進階班 NT$4,400 / 4 堂';tip='體能與經驗都到位，直接挑戰動態動作與路線判讀，目標突破 V5。';}
+    else{level='V3 起點';rec='抱石進階班（NT$4,400 / 4 堂）';item='抱石進階班 NT$4,400 / 4 堂';tip='每週固定在爬的你，進階班最適合突破卡關，順便補強核心與肌力。';}
+    if(height==='fine'){rec+='，也可以考慮先鋒攀登班（NT$5,200 / 4 堂）';}
+  }
+  const r=document.getElementById('quizResult');
+  r.style.display='block';
+  r.innerHTML='<h3>你的起點：'+level+'｜推薦：'+rec+'</h3><p>'+tip+'</p><p>已經幫你把推薦課程帶進下方預約表單，直接填姓名電話就能預約囉！</p>';
+  const sel=document.getElementById('fItem');
+  for(let i=0;i<sel.options.length;i++){if(sel.options[i].text===item){sel.selectedIndex=i;break;}}
+  document.getElementById('fNote').value='分級測驗結果：'+level+'，推薦：'+rec;
+  r.scrollIntoView({behavior:'smooth',block:'center'});
+}
+document.querySelectorAll('.faq-q').forEach(q=>{q.addEventListener('click',()=>{q.parentElement.classList.toggle('open');});});
+function genMsg(e){
+  e.preventDefault();
+  const msg='【岩嶼攀岩館・預約】\n姓名：'+document.getElementById('fName').value+'\n電話：'+document.getElementById('fTel').value+'\n項目：'+document.getElementById('fItem').value+'\n希望日期：'+(document.getElementById('fDate').value||'未指定')+'\n備註：'+(document.getElementById('fNote').value||'無');
+  const box=document.getElementById('lineMsg');
+  box.textContent=msg; box.style.display='block';
+  document.getElementById('copyBtn').style.display='inline-block';
+  document.getElementById('copyOk').style.display='none';
+  box.scrollIntoView({behavior:'smooth',block:'center'});
+  return false;
+}
+function copyMsg(){
+  const t=document.getElementById('lineMsg').textContent;
+  if(navigator.clipboard){navigator.clipboard.writeText(t).then(()=>{document.getElementById('copyOk').style.display='inline';});}
+  else{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();document.getElementById('copyOk').style.display='inline';}
+}
+</script>
+</body>
+</html>

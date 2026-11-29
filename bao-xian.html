@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>安穩保保險經紀｜保單健檢・保障規劃（示範）</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans TC','Microsoft JhengHei',PingFangTC,sans-serif;color:#222;line-height:1.7;background:#fff}
+.demo-bar{background:#b91c1c;color:#fff;text-align:center;padding:8px 12px;font-size:14px;font-weight:700;letter-spacing:1px;position:sticky;top:0;z-index:99}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.hero{padding:64px 20px 56px;text-align:center;color:#fff}
+header.hero h1{font-size:42px;letter-spacing:2px;margin-bottom:10px}
+header.hero.tag{font-size:19px;opacity:.95;margin-bottom:8px}
+header.hero.sub{font-size:15px;opacity:.85;max-width:640px;margin:0 auto 24px}
+.btn{display:inline-block;padding:13px 30px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;border:none}
+.btn-gold{background:#c9a227;color:#1a1a1a}
+.btn-dark{background:#123;color:#fff}
+.btn-line{background:#06c755;color:#fff}
+section{padding:56px 0}
+section h2{font-size:28px;text-align:center;margin-bottom:6px}
+section.lead{text-align:center;color:#666;margin-bottom:28px;font-size:15px}
+.filters{text-align:center;margin-bottom:24px}
+.filters button{padding:9px 20px;margin:4px;border-radius:999px;border:1.5px solid #ccc;background:#fff;cursor:pointer;font-size:15px}
+.filters button.active{background:#123;color:#fff;border-color:#123}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.card{border:1px solid #e5e5e5;border-radius:14px;padding:22px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.card h3{font-size:19px;margin-bottom:6px}
+.card.price{font-size:20px;font-weight:800;color:#b91c1c;margin:8px 0}
+.card.tagchip{display:inline-block;font-size:12px;background:#eef2f7;border-radius:999px;padding:3px 10px;margin-bottom:8px;color:#345}
+.toolbox{background:#f7f5ef;border:1px solid #e8e0cc;border-radius:16px;padding:28px;max-width:760px;margin:0 auto}
+.toolbox label{display:block;font-weight:700;margin:14px 0 5px}
+.toolbox input,.toolbox select,.toolbox textarea{width:100%;padding:11px 12px;border:1px solid #ccc;border-radius:8px;font-size:16px}
+.toolbox.result{margin-top:18px;background:#fff;border-radius:10px;padding:18px;border-left:5px solid #c9a227;display:none}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.step{border-radius:14px;padding:22px;text-align:center;background:#f7f7f7}
+.step.num{font-size:34px;font-weight:900;color:#c9a227}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.person{border:1px solid #e5e5e5;border-radius:14px;padding:22px;text-align:center}
+.person.avatar{width:84px;height:84px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:34px;color:#fff;font-weight:800}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.review{border:1px solid #e5e5e5;border-radius:14px;padding:22px;background:#fffdf5}
+.review.stars{color:#e8a100;font-size:18px;letter-spacing:2px}
+.faq details{border:1px solid #e5e5e5;border-radius:10px;padding:16px 18px;margin-bottom:10px;background:#fff}
+.faq summary{font-weight:700;cursor:pointer;font-size:16px}
+.faq p{margin-top:8px;color:#555}
+form.book{max-width:640px;margin:0 auto}
+form.book label{display:block;font-weight:700;margin:12px 0 4px}
+form.book input,form.book select,form.book textarea{width:100%;padding:11px 12px;border:1px solid #ccc;border-radius:8px;font-size:16px}
+#msgBox{white-space:pre-wrap;background:#f0fdf4;border:1px solid #86efac;border-radius:10px;padding:18px;margin-top:18px;display:none;font-size:15px}
+footer{background:#1a1a1a;color:#ccc;text-align:center;padding:32px 20px;font-size:14px}
+footer b{color:#fff}
+.mobile-bar{display:none}
+@media(max-width:640px){
+header.hero h1{font-size:30px}
+section{padding:40px 0}
+body{padding-bottom:64px}
+.mobile-bar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:98;background:#fff;border-top:1px solid #ddd}
+.mobile-bar a{flex:1;text-align:center;padding:14px 0;font-weight:700;text-decoration:none;font-size:16px}
+.mobile-bar a.call{background:#fff;color:#123}
+.mobile-bar a.book{background:#123;color:#fff}
+}
+</style><style>html,body{overflow-x:hidden}</style>
+</head>
+<body>
+<div class="demo-bar">⚠ DEMO 示範網站 — 本站所有店名、價目、地點與評價皆為示範假設，非真實店家</div>
+<header class="hero" style="background:linear-gradient(135deg,#0f2a44,#1d4e89)"><div class="wrap"><h1>安穩保保險經紀</h1><p class="tag">保單看不懂沒關係，我們幫你翻成白話文</p>
+<p class="sub">獨立經紀人，不隸屬單一保險公司，幫你比 12 家保險公司的保障與保費，只挑適合你的，不推你用不到的。</p>
+<a class="btn btn-gold" href="#tool">先算保障缺口 →</a> <a class="btn" style="background:#fff;color:#0f2a44" href="#booking">免費保單健檢</a></div></header>
+<div class="wrap">
+<section><h2>保障方案與價目</h2><p class="lead">價目為示範參考價，實際保費依年齡、體況與職業而定</p>
+<div class="filters">
+<button class="active" onclick="filterCards('all',this)">全部</button>
+<button onclick="filterCards('life',this)">人壽</button>
+<button onclick="filterCards('med',this)">醫療</button>
+<button onclick="filterCards('acc',this)">意外／失能</button>
+<button onclick="filterCards('save',this)">儲蓄／退休</button>
+</div><div class="grid" id="grid"><div class="card" data-cat="life"><span class="tagchip">人壽保障</span><h3>定期壽險 100 萬</h3><p>30 歲非吸菸男性參考價，保障至 75 歲，身故給付 100 萬。</p><div class="price">年繳約 NT$3,600 起</div><button class="btn btn-dark" style="padding:9px 18px;font-size:14px" onclick="pickItem('定期壽險 100 萬')">選這個，帶入表單</button></div><div class="card" data-cat="life"><span class="tagchip">人壽保障</span><h3>終身壽險 50 萬</h3><p>保障終身，兼具身故保障與保單價值準備金。</p><div class="price">年繳約 NT$12,800 起</div><button class="btn btn-dark" style="padding:9px 18px;font-size:14px" onclick="pickItem('終身壽險 50 萬')">選這個，帶入表單</button></div><div class="card" data-cat="med"><span class="tagchip">醫療保障</span><h3>實支實付醫療險</h3><p>住院雜費實支實付上限 30 萬，門診手術也理賠。</p><div class="price">年繳約 NT$4,200 起</div><button class="btn btn-dark" style="padding:9px 18px;font-size:14px" onclick="pickItem('實支實付醫療險')">選這個，帶入表單</button></div><div class="card" data-cat="med"><span class="tagchip">醫療保障</span><h3>重大傷病一次金 100 萬</h3><p>確診重大傷病一次給付 100 萬，自由運用。</p><div class="price">年繳約 NT$5,900 起</div><button class="btn btn-dark" style="padding:9px 18px;font-size:14px" onclick="pickItem('重大傷病一次金 100 萬')">選這個，帶入表單</button></div><div class="card" data-cat="med"><span class="tagchip">醫療保障</span><h3>癌症一次金 100 萬</h3><p>初次罹癌一次給付，標靶藥物自費缺口的好幫手。</p><div class="price">年繳約 NT$3,100 起</div><button class="btn btn-dark" style="padding:9px 18px;font-size:14px" onclick="pickItem('癌症一次金 100 萬')">選這個，帶入表單</button></div><div class="card" data-cat="acc"><span class="tagchip">意外保障</span><h3>意外險 200 萬＋意外醫療</h3><p>意外身故 200 萬，意外住院日額 2,000 元。</p><div class="price">年繳約 NT$2,400 起</div><button class="btn btn-dark" style="padding:9px 18px;font-size:14px" onclick="pickItem('意外險 200 萬＋意外醫療')">選這個，帶入表單</button></div><div class="card" data-cat="acc"><span class="tagchip">意外保障</span><h3>失能照護險</h3><p>1–6 級失能每月給付照護金，減輕家人負擔。</p><div class="price">年繳約 NT$6,500 起</div><button class="btn btn-dark" style="padding:9px 18px;font-size:14px" onclick="pickItem('失能照護險')">選這個，帶入表單</button></div><div class="card" data-cat="save"><span class="tagchip">儲蓄／退休</span><h3>利變型年金險</h3><p>每月固定存，65 歲開始領年金，活到老領到老。</p><div class="price">月繳 NT$5,000 起</div><button class="btn btn-dark" style="padding:9px 18px;font-size:14px" onclick="pickItem('利變型年金險')">選這個，帶入表單</button></div><div class="card" data-cat="save"><span class="tagchip">儲蓄／退休</span><h3>退休規劃組合（醫療＋年金）</h3><p>醫療打底＋年金養老，一次把退休兩件事排好。</p><div class="price">月繳 NT$8,000 起</div><button class="btn btn-dark" style="padding:9px 18px;font-size:14px" onclick="pickItem('退休規劃組合（醫療＋年金）')">選這個，帶入表單</button></div></div></section>
+
+<section id="tool"><h2>保障缺口試算</h2><p class="lead">3 個數字，算出你家還缺多少保障</p>
+<div class="toolbox">
+<label>每月家庭必要支出（房貸＋生活費）</label><input id="tExp" type="number" value="50000" min="0">
+<label>想保障幾年（孩子長大／房貸還清為止）</label><input id="tYears" type="number" value="20" min="1">
+<label>現有保障總額（壽險＋意外險保額，萬元）</label><input id="tHave" type="number" value="100" min="0">
+<button class="btn btn-gold" style="width:100%;margin-top:18px" onclick="calcGap()">算出我的保障缺口</button>
+<div class="result" id="tResult"></div></div></section>
+
+<section><h2>服務流程</h2><p class="lead">從第一次聊聊到保單生效，只要五步</p><div class="steps">
+<div class="step"><div class="num">1</div><h3>免費聊聊</h3><p>LINE 或電話 30 分鐘，先聽你的擔心，不推銷。</p></div>
+<div class="step"><div class="num">2</div><h3>保單健檢</h3><p>把現有保單攤開看，標出重複買的與缺口。</p></div>
+<div class="step"><div class="num">3</div><h3>比價提案</h3><p>12 家公司同條件比價，給你 2–3 個方案選。</p></div>
+<div class="step"><div class="num">4</div><h3>投保送件</h3><p>協助填寫要保書、體檢安排，全程陪跑。</p></div>
+<div class="step"><div class="num">5</div><h3>售後陪伴</h3><p>每年保單健檢、理賠代辦，有事找得到人。</p></div></div></section>
+
+<section><h2>我們的顧問團隊</h2><p class="lead">每位顧問都有國家考試證照，平均年資 8 年</p><div class="team">
+<div class="person"><div class="avatar" style="background:#0f2a44">陳</div><h3>陳安平 經理</h3><p>年資 12 年｜擅長家庭保障規劃<br>「先算缺口再談保費，預算不夠就先保最重要的。」</p></div>
+<div class="person"><div class="avatar" style="background:#c9a227">林</div><h3>林小惠 資深顧問</h3><p>年資 9 年｜擅長醫療險與理賠<br>協助理賠超過 300 件，最懂理賠眉角。</p></div>
+<div class="person"><div class="avatar" style="background:#2e7d6b">許</div><h3>許志豪 顧問</h3><p>年資 6 年｜擅長退休與稅務規劃<br>幫 40 歲以上客戶把退休金排得清清楚楚。</p></div></div></section>
+
+<section><h2>客戶怎麼說</h2><div class="reviews">
+<div class="review"><div class="stars">★★★★★</div><p>「本來以為保險就是一直推銷，結果顧問先幫我把舊保單重複的部分抓出來，一年省了快一萬。」</p><p>— 王小姐，38 歲，兩個孩子的媽媽</p></div>
+<div class="review"><div class="stars">★★★★★</div><p>「爸爸住院那次，理賠文件顧問全程幫我跑，14 天就下來了。那一刻真的覺得有買對。」</p><p>— 李先生，45 歲，上班族</p></div>
+<div class="review"><div class="stars">★★★★★</div><p>「第一次有人把保費算給我看，還說預算不夠就先保一半。很實在，後來全家都找他們。」</p><p>— 張太太，52 歲，家庭主婦</p></div>
+<div class="review"><div class="stars">★★★★☆</div><p>「比價表做得很清楚，三家公司的差異一目了然。唯一缺點是熱門時段要等兩天才約得到。」</p><p>— 劉先生，33 歲，工程師</p></div></div></section>
+<section class="faq"><h2>常見問題</h2><p class="lead">先看這裡，八成問題都有答案</p><details><summary>諮詢要收費嗎？</summary><p>第一次諮詢與保單健檢完全免費，之後不論有沒有成交都不收費。顧問收入來自保險公司支付的佣金，保費不會因此變貴。</p></details><details><summary>你們只賣某一家公司的保單嗎？</summary><p>不是。我們是獨立經紀人，合作 12 家保險公司，會依你的需求跨公司比價組合。</p></details><details><summary>已經有保單了，還需要健檢嗎？</summary><p>很需要。很多人的保單是十年前買的，保障跟現在的生活狀況已經對不上，健檢常能找出重複或缺口。</p></details><details><summary>理賠的時候你們會幫忙嗎？</summary><p>會。理賠代辦是我們的售後服務，文件準備、送件、追進度都由顧問協助，不另外收費。</p></details><details><summary>可以先買一點，之後再加保嗎？</summary><p>可以。我們主張分階段買：先把最不能承受的風險補起來，預算寬鬆了再補第二層。</p></details><details><summary>辦公室在哪裡？好停車嗎？</summary><p>示範地址：台北市中山區某商業大樓 8 樓（示範假設）。附近有兩個收費停車場，開車來建議提早 10 分鐘；搭捷運也很方便。</p></details></section>
+<section id="booking"><h2>預約 / 諮詢表單</h2><p class="lead">填完按「產生 LINE 訊息」，複製後貼到 LINE 就能傳給我們</p>
+<form class="book" id="bookForm" onsubmit="return genMsg(event)">
+<label>姓名 *</label><input id="fName" required placeholder="請輸入姓名">
+<label>電話 *</label><input id="fPhone" required inputmode="tel" placeholder="例：0912-345-678">
+<label>想了解 / 預約的項目</label><select id="fItem"><option>免費保單健檢</option><option>定期壽險 100 萬</option><option>實支實付醫療險</option><option>重大傷病一次金 100 萬</option><option>意外險 200 萬</option><option>退休規劃組合</option><option>其他，請在備註說明</option></select>
+<label>希望聯繫日期</label><input id="fDate" type="date">
+<label>備註</label><textarea id="fNote" rows="3" placeholder="想補充的事，例如：希望晚上聯繫、已有保單想檢視…"></textarea>
+<label>試算 / 測驗結果（由上方工具自動帶入，也可手動修改）</label><input id="fTool" readonly placeholder="先使用上方互動工具，結果會自動帶到這裡">
+<br><br><button class="btn btn-line" type="submit" style="width:100%">產生 LINE 訊息</button>
+</form>
+<div id="msgBox"></div>
+<div style="text-align:center;margin-top:12px"><button class="btn btn-dark" id="copyBtn" style="display:none" onclick="copyMsg()">一鍵複製訊息</button> <span id="copiedTip" style="color:#15803d;font-weight:700"></span></div>
+</section>
+<script>
+function genMsg(e){e.preventDefault();
+const n=document.getElementById('fName').value.trim(),p=document.getElementById('fPhone').value.trim();
+const it=document.getElementById('fItem').value,d=document.getElementById('fDate').value;
+const note=document.getElementById('fNote').value.trim(),tool=document.getElementById('fTool').value.trim();
+const msg='\n姓名：'+n+'\n電話：'+p+'\n項目：'+it+'\n希望日期：'+(d||'未指定')+'\n試算/測驗結果：'+(tool||'無')+'\n備註：'+(note||'無');
+document.getElementById('msgBox').textContent=msg;document.getElementById('msgBox').style.display='block';
+document.getElementById('copyBtn').style.display='inline-block';document.getElementById('copiedTip').textContent='';
+document.getElementById('msgBox').scrollIntoView({behavior:'smooth'});return false;}
+function copyMsg(){const t=document.getElementById('msgBox').textContent;
+if(navigator.clipboard){navigator.clipboard.writeText(t).then(()=>{document.getElementById('copiedTip').textContent='✓ 已複製，可直接貼到 LINE';}).catch(()=>{fallbackCopy(t);});}else{fallbackCopy(t);}}
+function fallbackCopy(t){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();document.getElementById('copiedTip').textContent='✓ 已複製，可直接貼到 LINE';}
+function setToolResult(s){document.getElementById('fTool').value=s;}
+</script>
+<script>
+function filterCards(cat,btn){document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+document.querySelectorAll('#grid.card').forEach(c=>{c.style.display=(cat==='all'||c.dataset.cat===cat)?'':'none';});}
+function pickItem(name){var sel=document.getElementById('fItem');var ok=false;for(var i=0;i<sel.options.length;i++){if(sel.options[i].value===name||sel.options[i].text===name){sel.value=sel.options[i].value;ok=true;break;}}if(!ok){sel.value='其他，請在備註說明';var n=document.getElementById('fNote');if(n.value.indexOf(name)<0){n.value=(n.value?n.value+'；':'')+'想了解：'+name;}}document.getElementById('booking').scrollIntoView({behavior:'smooth'});}
+function calcGap(){const exp=+document.getElementById('tExp').value||0,yrs=+document.getElementById('tYears').value||0,have=(+document.getElementById('tHave').value||0)*10000;
+const need=exp*12*yrs,gap=need-have;const r=document.getElementById('tResult');r.style.display='block';
+if(gap<=0){r.innerHTML='<b>恭喜，保障大致足夠！</b><br>依你的支出與年數估算，需要保障約 '+need.toLocaleString()+' 元，現有保障已覆蓋。建議每年檢視一次就好。';setToolResult('保障缺口試算：需要約'+need.toLocaleString()+'元，現有已足夠');}
+else{r.innerHTML='<b>保障缺口約 NT$ '+gap.toLocaleString()+' 元</b><br>依你的支出估算，家庭共需要約 '+need.toLocaleString()+' 元保障，現有 '+have.toLocaleString()+' 元，還差 '+gap.toLocaleString()+' 元。<br>建議優先補定期壽險＋實支實付醫療險，預算有限可先補一半。';setToolResult('保障缺口試算：缺口約'+gap.toLocaleString()+'元（需要'+need.toLocaleString()+'元，現有'+have.toLocaleString()+'元）');}}
+</script></div>
+<footer><b>示範聲明</b><br>本站為 MONO AI 影像工作室一頁式網站示範作品（第 7 批），所有內容皆為示範假設：店名、價目、地點、人物與評價均非真實資料，正式使用前請更換為真實資訊。<br>© 2026 示範網站 Demo Site</footer>
+<div class="mobile-bar"><a class="call" href="tel:0900000000">☎ 打電話</a><a class="book" href="#booking">立即預約</a></div>
+</body></html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>好夥伴犬學堂｜寵物訓練學校・台北示範站</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--main:#e8734a;--deep:#1f4e4a;--cream:#fff8f0;--sand:#f6e8d8;--ink:#2b2b2b;--muted:#6b6b6b;--gold:#f2b544}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.7}
+.demo-bar{background:#b91c1c;color:#fff;text-align:center;padding:8px 12px;font-size:14px;font-weight:700;letter-spacing:1px;position:sticky;top:0;z-index:99}
+header{background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.08);position:sticky;top:34px;z-index:98}
+.nav{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:14px 20px}
+.logo{font-size:22px;font-weight:900;color:var(--deep)}.logo span{color:var(--main)}
+.nav a{color:var(--ink);text-decoration:none;margin-left:18px;font-size:15px;font-weight:500}
+.nav a.cta{background:var(--main);color:#fff;padding:8px 18px;border-radius:999px}
+.hero{background:linear-gradient(135deg,var(--deep) 0%,#2f6f68 55%,var(--main) 130%);color:#fff;text-align:center;padding:84px 20px 96px}
+.hero.paw{font-size:56px}
+.hero h1{font-size:42px;font-weight:900;line-height:1.3;margin:12px 0}
+.hero p{font-size:19px;opacity:.92;max-width:640px;margin:0 auto 28px}
+.btn{display:inline-block;background:var(--main);color:#fff;padding:14px 34px;border-radius:999px;font-weight:700;text-decoration:none;font-size:17px;margin:4px}
+.btn.ghost{background:transparent;border:2px solid #fff}
+.btn.dark{background:var(--deep)}
+section{max-width:1080px;margin:0 auto;padding:64px 20px}
+h2{font-size:30px;font-weight:900;color:var(--deep);text-align:center;margin-bottom:8px}
+.sub{text-align:center;color:var(--muted);margin-bottom:36px}
+.filters{text-align:center;margin-bottom:28px}
+.filters button{border:2px solid var(--deep);background:#fff;color:var(--deep);padding:9px 20px;border-radius:999px;margin:4px;font-size:15px;font-weight:700;cursor:pointer}
+.filters button.active{background:var(--deep);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.card{border:1px solid #eee;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.card.thumb{height:150px;display:flex;align-items:center;justify-content:center;font-size:64px;background:var(--sand)}
+.card.body{padding:20px}
+.card h3{font-size:19px;margin-bottom:6px}
+.tag{display:inline-block;background:var(--cream);color:var(--main);font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;margin-bottom:8px}
+.price{color:var(--main);font-weight:900;font-size:20px;margin-top:10px}
+.price small{color:var(--muted);font-size:13px;font-weight:400}
+.tool{background:var(--cream);border-radius:20px;padding:36px 28px}
+.tool h2{color:var(--deep)}
+.q{margin-bottom:18px}
+.q label{display:block;font-weight:700;margin-bottom:8px}
+.q select,.q input[type=text],.q input[type=tel],.q input[type=date],.q textarea{width:100%;padding:12px;border:1.5px solid #ddd;border-radius:10px;font-size:16px;font-family:inherit}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{border:1.5px solid #ccc;background:#fff;padding:9px 16px;border-radius:999px;cursor:pointer;font-size:15px}
+.opts button.sel{background:var(--main);border-color:var(--main);color:#fff;font-weight:700}
+#quizResult{background:#fff;border:2px dashed var(--main);border-radius:14px;padding:20px;margin-top:20px;display:none}
+#quizResult h3{color:var(--main);margin-bottom:6px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.step{background:var(--cream);border-radius:16px;padding:24px 18px;text-align:center}
+.step.n{width:48px;height:48px;background:var(--main);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;margin:0 auto 12px}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.member{border:1px solid #eee;border-radius:16px;padding:26px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.avatar{width:96px;height:96px;border-radius:50%;background:var(--deep);color:#fff;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;margin:0 auto 14px}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.review{background:#fff;border:1px solid #eee;border-left:5px solid var(--gold);border-radius:12px;padding:22px;box-shadow:0 4px 12px rgba(0,0,0,.05)}
+.stars{color:var(--gold);letter-spacing:2px;font-size:18px}
+.faq-item{border:1px solid #eee;border-radius:12px;margin-bottom:12px;overflow:hidden}
+.faq-q{width:100%;text-align:left;background:#fff;border:none;padding:18px 20px;font-size:16px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between}
+.faq-a{display:none;padding:0 20px 18px;color:var(--muted)}
+.faq-item.open.faq-a{display:block}
+.form-wrap{background:var(--deep);border-radius:20px;padding:36px 28px;color:#fff}
+.form-wrap h2{color:#fff}
+.form-wrap.sub{color:#cfe3df}
+.form-wrap label{display:block;font-weight:700;margin:14px 0 6px}
+.form-wrap input,.form-wrap select,.form-wrap textarea{width:100%;padding:12px;border-radius:10px;border:none;font-size:16px;font-family:inherit}
+#msgBox{width:100%;min-height:150px;padding:14px;border-radius:10px;font-size:15px;font-family:inherit;margin-top:14px;display:none}
+.copy-btn{background:var(--gold);color:#222;border:none;padding:13px 28px;border-radius:999px;font-weight:900;font-size:16px;cursor:pointer;margin-top:12px}
+.copy-ok{color:#a7f3d0;font-weight:700;margin-left:10px}
+footer{background:#222;color:#bbb;text-align:center;padding:36px 20px 110px;font-size:14px}
+.mobile-bar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:99;background:#fff;box-shadow:0 -2px 12px rgba(0,0,0,.15);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:10px}
+.mobile-bar a{flex:1;text-align:center;padding:13px;border-radius:999px;font-weight:900;text-decoration:none;font-size:16px}
+.mobile-bar.call{background:#fff;border:2px solid var(--main);color:var(--main)}
+.mobile-bar.book{background:var(--main);color:#fff}
+@media(max-width:640px){
+.hero h1{font-size:30px}.hero{padding:56px 16px 64px}
+section{padding:44px 16px}.nav a:not(.cta){display:none}
+.mobile-bar{display:flex}
+}
+</style>
+<style>html,body{overflow-x:hidden}</style>
+</head>
+<body>
+<div class="demo-bar">⚠ DEMO 示範網站｜店名、價目、地點、評價皆為示範假設，非真實店家</div>
+<header><div class="nav">
+<div class="logo">🐾 好夥伴<span>犬學堂</span></div>
+<div><a href="#courses">課程</a><a href="#quiz">行為測驗</a><a href="#team">師資</a><a href="#faq">常見問題</a><a class="cta" href="#book">預約體驗</a></div>
+</div></header>
+
+<div class="hero">
+<div class="paw">🐶</div>
+<h1>聽得懂狗狗，<br>生活就輕鬆一半</h1>
+<p>正向訓練・不打不罵・全程錄影回放。從幼犬社會化到成犬行為矯正，陪你和毛孩建立一輩子的好默契。</p>
+<a class="btn" href="#quiz">先做行為測驗 →</a>
+<a class="btn ghost" href="#courses">看看課程價目</a>
+<p style="margin-top:18px;font-size:14px;opacity:.85">📍 台北市大安區示範路 88 號（示範地址）｜⏰ 週二至週日 10:00–19:00</p>
+</div>
+
+<section id="courses">
+<h2>課程價目表</h2>
+<p class="sub">小班制，每班最多 6 組人犬・所有課程皆含課後 Line 諮詢 30 天</p>
+<div class="filters">
+<button class="active" onclick="filterItems('all',this)">全部課程</button>
+<button onclick="filterItems('puppy',this)">幼犬班</button>
+<button onclick="filterItems('adult',this)">成犬行為班</button>
+<button onclick="filterItems('skill',this)">進階才藝班</button>
+<button onclick="filterItems('home',this)">到府家教</button>
+</div>
+<div class="grid" id="courseGrid">
+<div class="card" data-cat="puppy"><div class="thumb">🐾</div><div class="body"><span class="tag">幼犬班</span><h3>幼犬社會化班</h3><p>8–16 週齡適用。定點大小便、籠內訓練、認識 20 種以上人事物，黃金期打好底。</p><p class="price">NT$ 4,800 <small>/ 4 堂・每堂 60 分鐘</small></p></div></div>
+<div class="card" data-cat="puppy"><div class="thumb">🦴</div><div class="body"><span class="tag">幼犬班</span><h3>幼犬好習慣養成班</h3><p>不亂咬家具、不撲人、不護食，從小建立生活規矩，主人回家不再心驚膽跳。</p><p class="price">NT$ 5,600 <small>/ 4 堂・每堂 60 分鐘</small></p></div></div>
+<div class="card" data-cat="adult"><div class="thumb">🐕</div><div class="body"><span class="tag">成犬行為班</span><h3>吠叫與分離焦慮矯正</h3><p>針對獨處吠叫、門鈴爆衝、焦慮啃咬，一對一行為評估＋客製化減敏計畫。</p><p class="price">NT$ 9,800 <small>/ 6 堂・每堂 60 分鐘</small></p></div></div>
+<div class="card" data-cat="adult"><div class="thumb">🦮</div><div class="body"><span class="tag">成犬行為班</span><h3>散步禮儀・牽繩不暴衝</h3><p>鬆繩隨行、遇到其他狗不失控、紅燈停下，散步從拔河變成享受。</p><p class="price">NT$ 6,800 <small>/ 4 堂・每堂 60 分鐘</small></p></div></div>
+<div class="card" data-cat="skill"><div class="thumb">🎪</div><div class="body"><span class="tag">進階才藝班</span><h3>狗狗才藝表演班</h3><p>握手、裝死、繞圈、跳圈圈，12 種才藝循序漸進，結業還有一場小型成果發表。</p><p class="price">NT$ 5,200 <small>/ 6 堂・每堂 50 分鐘</small></p></div></div>
+<div class="card" data-cat="skill"><div class="thumb">🏅</div><div class="body"><span class="tag">進階才藝班</span><h3>敏捷運動入門班</h3><p>跨欄、隧道、蹺蹺板，適合精力旺盛的狗狗，運動放電又增進信任。</p><p class="price">NT$ 7,200 <small>/ 6 堂・每堂 60 分鐘</small></p></div></div>
+<div class="card" data-cat="home"><div class="thumb">🏠</div><div class="body"><span class="tag">到府家教</span><h3>到府一對一家教</h3><p>訓練師到你家，針對家中實際場景（門口、陽台、廚房）現場調整，含 2 次追蹤回訪。</p><p class="price">NT$ 12,000 <small>/ 4 堂・每堂 90 分鐘</small></p></div></div>
+<div class="card" data-cat="home"><div class="thumb">👨‍👩‍👧</div><div class="body"><span class="tag">到府家教</span><h3>新手爸媽迎犬課程</h3><p>狗狗回家前 30 天準備全攻略：環境佈置、用品清單、全家共識課，迎接零手忙腳亂。</p><p class="price">NT$ 3,600 <small>/ 2 堂・每堂 90 分鐘</small></p></div></div>
+</div>
+</section>
+
+<section id="quiz">
+<div class="tool">
+<h2>🐾 狗狗行為小測驗</h2>
+<p class="sub">回答 5 個問題，30 秒找到最適合你們的課程，結果會自動帶進預約表單</p>
+<div class="q"><label>1. 狗狗現在幾歲？</label><div class="opts" data-q="age">
+<button onclick="pick(this,'age','puppy')">8 週–4 個月大</button>
+<button onclick="pick(this,'age','young')">4 個月–1 歲</button>
+<button onclick="pick(this,'age','adult')">1 歲以上</button></div></div>
+<div class="q"><label>2. 最讓你頭痛的問題是？</label><div class="opts" data-q="prob">
+<button onclick="pick(this,'prob','potty')">亂大小便／亂咬東西</button>
+<button onclick="pick(this,'prob','bark')">愛吠叫／分離焦慮</button>
+<button onclick="pick(this,'prob','leash')">散步暴衝／看到狗失控</button>
+<button onclick="pick(this,'prob','fun')">都還好，想學才藝放電</button></div></div>
+<div class="q"><label>3. 狗狗看到陌生人或陌生狗的反應？</label><div class="opts" data-q="soc">
+<button onclick="pick(this,'soc','shy')">會躲起來或發抖</button>
+<button onclick="pick(this,'soc','excited')">超興奮、撲上去</button>
+<button onclick="pick(this,'soc','calm')">大多冷靜、可以打招呼</button></div></div>
+<div class="q"><label>4. 你每週能陪狗狗練習幾次？</label><div class="opts" data-q="time">
+<button onclick="pick(this,'time','low')">1–2 次</button>
+<button onclick="pick(this,'time','mid')">3–4 次</button>
+<button onclick="pick(this,'time','high')">幾乎每天</button></div></div>
+<div class="q"><label>5. 你希望的上課方式？</label><div class="opts" data-q="mode">
+<button onclick="pick(this,'mode','group')">團體小班，和其他狗狗一起學</button>
+<button onclick="pick(this,'mode','home')">到府一對一，在家裡學</button></div></div>
+<button class="btn dark" onclick="calcQuiz()">看推薦課程 →</button>
+<div id="quizResult"></div>
+</div>
+</section>
+
+<section>
+<h2>上課流程</h2>
+<p class="sub">從第一次見面到結業追蹤，每一步都清清楚楚</p>
+<div class="steps">
+<div class="step"><div class="n">1</div><h3>免費諮詢評估</h3><p>Line 或電話聊聊狗狗狀況，訓練師初步判斷適合的課程方向。</p></div>
+<div class="step"><div class="n">2</div><h3>試上體驗課</h3><p>NT$500 單堂體驗，實際感受教學方式，喜歡再報名整期。</p></div>
+<div class="step"><div class="n">3</div><h3>制定專屬課表</h3><p>依狗狗年齡、個性與你的時間，排定 4–6 堂課表與居家練習清單。</p></div>
+<div class="step"><div class="n">4</div><h3>正課訓練</h3><p>小班實作＋錄影回放，每堂課後都有回家作業與 Line 追蹤。</p></div>
+<div class="step"><div class="n">5</div><h3>結業＋30 天追蹤</h3><p>結業測驗通過領證書，課後 30 天內有問題隨時問，不另外收費。</p></div>
+</div>
+</section>
+
+<section id="team">
+<h2>師資團隊</h2>
+<p class="sub">每一位訓練師都通過正向訓練認證，平均年資 7 年以上</p>
+<div class="team">
+<div class="member"><div class="avatar">晴</div><h3>林曉晴 校長</h3><p style="color:var(--main);font-weight:700">CPDT-KA 認證訓練師・12 年經驗</p><p>前動物收容所行為評估員，經手超過 800 隻狗狗的行為矯正。專長：分離焦慮、攻擊行為評估。家有兩隻米克斯「阿金」與「小花」。</p></div>
+<div class="member"><div class="avatar">宇</div><h3>陳柏宇 訓練師</h3><p style="color:var(--main);font-weight:700">敏捷運動教練・8 年經驗</p><p>前搜救犬培訓助理，擅長高能量犬種的放電與專注力訓練。帶領學員拿下 3 屆校內敏捷趣味賽冠軍，家有邊境牧羊犬「閃電」。</p></div>
+<div class="member"><div class="avatar">君</div><h3>王怡君 訓練師</h3><p style="color:var(--main);font-weight:700">幼犬社會化專家・6 年經驗</p><p>獸醫助理背景，特別懂幼犬健康與發展階段。溫柔但有原則，學員家長都說「君君老師一開口，狗狗就安靜了」。家有柴犬「麻糬」。</p></div>
+</div>
+</section>
+
+<section>
+<h2>家長們怎麼說</h2>
+<p class="sub">累計服務超過 1,200 組人犬家庭（示範數字）</p>
+<div class="reviews">
+<div class="review"><div class="stars">★★★★★</div><p>「我們家柴犬以前一出門就暴衝，牽繩像在拔河。上完散步禮儀班四堂課，現在可以鬆繩走完整條巷子，鄰居都問我們去哪學的！」</p><p><b>— 陳小姐・柴犬「豆豆」家長</b></p></div>
+<div class="review"><div class="stars">★★★★★</div><p>「幼犬班真的救了新手爸媽！定點大小便一週就學會，老師還教我們怎麼佈置籠子，晚上終於能一覺到天亮。」</p><p><b>— 黃先生・柯基「布丁」家長</b></p></div>
+<div class="review"><div class="stars">★★★★★</div><p>「狗狗分離焦慮很嚴重，出門就叫到被鄰居投訴。林校長的減敏計畫很細，一個月後牠可以自己在家睡午覺，太感動了。」</p><p><b>— 吳小姐・米克斯「阿福」家長</b></p></div>
+<div class="review"><div class="stars">★★★★☆</div><p>「才藝班超歡樂，我家貴賓學會裝死和繞圈，家族聚會變成牠的個人秀。唯一缺點是名額太搶手，要提早報名。」</p><p><b>— 蔡小姐・貴賓「泡芙」家長</b></p></div>
+</div>
+</section>
+
+<section id="faq">
+<h2>常見問題</h2>
+<p class="sub">還有問題？歡迎直接 Line 我們，營業時間內 1 小時回覆</p>
+<div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">課程費用包含什麼？會不會有額外收費？<span>＋</span></button><div class="faq-a">費用含全部堂數、教材、課後 30 天 Line 諮詢與結業證書。試上體驗課 NT$500，報名整期可全額折抵。訓練零食與牽繩可自備，也可在現場加購，不強迫購買。</div></div>
+<div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">狗狗很兇、會咬人，也可以上課嗎？<span>＋</span></button><div class="faq-a">可以，但需先預約一對一行為評估（NT$800，報名課程可折抵）。評估後訓練師會建議從一對一或到府家教開始，不會直接放進團體班，確保人犬安全。</div></div>
+<div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">怎麼預約？需要先付訂金嗎？<span>＋</span></button><div class="faq-a">下方表單填寫後複製訊息傳到官方 Line，或直接來電預約。確認名額後請於 3 天內付 NT$1,000 訂金保留名額，開課前 7 天付清尾款。</div></div>
+<div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">臨時有事不能上課，可以請假或改期嗎？<span>＋</span></button><div class="faq-a">開課前 3 天可免費改期一次；開課後每期可請假 1 堂，於同班別下一期補課。請假請至少於課前 24 小時通知，臨時缺席不補課。</div></div>
+<div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">可以退費嗎？<span>＋</span></button><div class="faq-a">開課前 7 天取消全額退費；開課前 3 天退 70%；開課後已上堂數依比例扣除，未上堂數可退 50%，訂金部分不退。試上體驗課恕不退費。</div></div>
+<div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">怎麼來？附近好停車嗎？<span>＋</span></button><div class="faq-a">捷運示範站 2 號出口步行約 6 分鐘；公車可搭至「示範路口」站。開車可停學堂對面示範停車場，憑上課證明折抵 1 小時停車費。狗狗可搭乘寵物友善計程車前來。</div></div>
+</section>
+
+<section id="book">
+<div class="form-wrap">
+<h2>預約體驗課</h2>
+<p class="sub">填完表單，複製訊息傳到官方 Line 就完成預約</p>
+<label>家長姓名 *</label><input type="text" id="fName" placeholder="例：王小明">
+<label>聯絡電話 *</label><input type="tel" id="fPhone" placeholder="例：0912-345-678">
+<label>狗狗名字／品種／年齡</label><input type="text" id="fDog" placeholder="例：豆豆／柴犬／8 個月">
+<label>想報名的課程</label>
+<select id="fCourse">
+<option value="">請選擇課程</option>
+<option>幼犬社會化班 NT$4,800</option>
+<option>幼犬好習慣養成班 NT$5,600</option>
+<option>吠叫與分離焦慮矯正 NT$9,800</option>
+<option>散步禮儀・牽繩不暴衝 NT$6,800</option>
+<option>狗狗才藝表演班 NT$5,200</option>
+<option>敏捷運動入門班 NT$7,200</option>
+<option>到府一對一家教 NT$12,000</option>
+<option>新手爸媽迎犬課程 NT$3,600</option>
+<option>先預約 NT$500 試上體驗課</option>
+</select>
+<label>希望上課日期</label><input type="date" id="fDate">
+<label>想跟老師說的事／測驗結果</label><textarea id="fNote" rows="3" placeholder="例：狗狗出門會暴衝、怕打雷…"></textarea>
+<button class="btn" style="margin-top:20px;width:100%" onclick="genMsg()">產生 LINE 預約訊息</button>
+<textarea id="msgBox" readonly></textarea>
+<button class="copy-btn" id="copyBtn" style="display:none" onclick="copyMsg()">一鍵複製訊息</button>
+<span class="copy-ok" id="copyOk"></span>
+<p style="margin-top:16px;font-size:14px;color:#cfe3df">送出後請將訊息貼到官方 Line（ID：@goodpartner-demo，示範帳號），我們會在營業時間內回覆確認。</p>
+</div>
+</section>
+
+<footer>
+<p>好夥伴犬學堂｜寵物訓練學校（示範網站）</p>
+<p>電話 02-2345-6789（示範號碼）・台北市大安區示範路 88 號（示範地址）・週二至週日 10:00–19:00</p>
+<p style="margin-top:12px">本網站為一頁式網站示範作品，店名、價目、地點、師資、評價皆為示範假設，非真實店家；正式使用前請換成真實資料。</p>
+<p>© 2026 好夥伴犬學堂 Demo｜由 MONO AI 影像工作室示範製作</p>
+</footer>
+
+<div class="mobile-bar">
+<a class="call" href="tel:0223456789">📞 打電話</a>
+<a class="book" href="#book">立即預約</a>
+</div>
+
+<script>
+function filterItems(cat,btn){
+document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+document.querySelectorAll('#courseGrid.card').forEach(c=>{
+c.style.display=(cat==='all'||c.dataset.cat===cat)?'':'none';
+});
+}
+function toggleFaq(btn){btn.parentElement.classList.toggle('open');}
+var ans={};
+function pick(el,q,v){
+el.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('sel'));
+el.classList.add('sel');ans[q]=v;
+}
+function calcQuiz(){
+var need=['age','prob','soc','time','mode'];
+for(var i=0;i<need.length;i++){if(!ans[need[i]]){alert('還有題目沒回答喔！請把 5 題都選完。');return;}}
+var rec,course,note;
+if(ans.mode==='home'){rec='到府一對一家教';course='到府一對一家教 NT$12,000';note='訓練師到府針對家中實際場景教學，含 2 次追蹤回訪，最適合需要個別化處理的家庭。';}
+else if(ans.age==='puppy'&&ans.prob==='potty'){rec='幼犬社會化班';course='幼犬社會化班 NT$4,800';note='黃金社會化期一次打好底：定點大小便、籠內訓練、認識各種人事物。';}
+else if(ans.prob==='bark'){rec='吠叫與分離焦慮矯正';course='吠叫與分離焦慮矯正 NT$9,800';note='一對一行為評估＋客製化減敏計畫，循序漸進改善吠叫與焦慮。';}
+else if(ans.prob==='leash'){rec='散步禮儀・牽繩不暴衝';course='散步禮儀・牽繩不暴衝 NT$6,800';note='鬆繩隨行訓練，散步從拔河變享受。';}
+else if(ans.prob==='fun'){rec='狗狗才藝表演班';course='狗狗才藝表演班 NT$5,200';note='12 種才藝循序漸進，結業還有成果發表，適合想放電又想秀才藝的狗狗。';}
+else if(ans.age==='puppy'){rec='幼犬好習慣養成班';course='幼犬好習慣養成班 NT$5,600';note='不亂咬、不撲人、不護食，從小建立生活規矩。';}
+else{rec='散步禮儀・牽繩不暴衝';course='散步禮儀・牽繩不暴衝 NT$6,800';note='從日常散步開始建立默契，是大多數成犬家庭最好的第一堂課。';}
+var box=document.getElementById('quizResult');
+box.style.display='block';
+box.innerHTML='<h3>推薦課程：'+rec+'</h3><p>'+note+'</p><p style="margin-top:8px;font-weight:700">已幫你把這堂課帶進下方預約表單囉！</p>';
+var sel=document.getElementById('fCourse');
+for(var j=0;j<sel.options.length;j++){if(sel.options[j].value===course){sel.selectedIndex=j;}}
+document.getElementById('fNote').value='推薦：'+rec+'。'+note;
+box.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function genMsg(){
+var n=document.getElementById('fName').value.trim();
+var p=document.getElementById('fPhone').value.trim();
+if(!n||!p){alert('請先填寫姓名與電話喔！');return;}
+var msg='\n姓名：'+n+'\n電話：'+p
++'\n狗狗：'+(document.getElementById('fDog').value.trim()||'未填寫')
++'\n課程：'+(document.getElementById('fCourse').value||'未選擇')
++'\n希望日期：'+(document.getElementById('fDate').value||'未指定')
++'\n備註：'+(document.getElementById('fNote').value.trim()||'無');
+var box=document.getElementById('msgBox');
+box.style.display='block';box.value=msg;
+document.getElementById('copyBtn').style.display='inline-block';
+document.getElementById('copyOk').textContent='';
+box.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function copyMsg(){
+var box=document.getElementById('msgBox');
+function done(){document.getElementById('copyOk').textContent='✓ 已複製！貼到 LINE 就可以傳囉';}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(box.value).then(done).catch(function(){box.select();document.execCommand('copy');done();});}
+else{box.select();document.execCommand('copy');done();}
+}
+</script>
+</body>
+</html>

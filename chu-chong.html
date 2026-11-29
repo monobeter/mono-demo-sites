@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>安居除蟲消毒｜專業除蟲・白蟻防治・環境消毒・台北示範站</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--main:#15803d;--deep:#14532d;--lime:#84cc16;--cream:#f4f9f0;--sand:#e8f3df;--ink:#222;--muted:#666;--gold:#d97706}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.7}
+.demo-bar{background:#b91c1c;color:#fff;text-align:center;padding:8px 12px;font-size:14px;font-weight:700;letter-spacing:1px;position:sticky;top:0;z-index:99}
+header{background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.08);position:sticky;top:34px;z-index:98}
+.nav{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:14px 20px}
+.logo{font-size:22px;font-weight:900;color:var(--deep)}.logo span{color:var(--main)}
+.nav a{color:var(--ink);text-decoration:none;margin-left:18px;font-size:15px;font-weight:500}
+.nav a.cta{background:var(--main);color:#fff;padding:8px 18px;border-radius:999px}
+.hero{background:linear-gradient(135deg,var(--deep) 0%,#166534 55%,#3f6212 130%);color:#fff;text-align:center;padding:84px 20px 96px}
+.hero.ic{font-size:56px}
+.hero h1{font-size:42px;font-weight:900;line-height:1.3;margin:12px 0}
+.hero p{font-size:19px;opacity:.92;max-width:640px;margin:0 auto 28px}
+.btn{display:inline-block;background:var(--lime);color:#1a2e05;padding:14px 34px;border-radius:999px;font-weight:900;text-decoration:none;font-size:17px;margin:4px}
+.btn.ghost{background:transparent;border:2px solid #fff;color:#fff}
+.btn.dark{background:var(--deep);color:#fff}
+section{max-width:1080px;margin:0 auto;padding:64px 20px}
+h2{font-size:30px;font-weight:900;color:var(--deep);text-align:center;margin-bottom:8px}
+.sub{text-align:center;color:var(--muted);margin-bottom:36px}
+.badges{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+.badges span{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);padding:6px 16px;border-radius:999px;font-size:14px}
+.filters{text-align:center;margin-bottom:28px}
+.filters button{border:2px solid var(--deep);background:#fff;color:var(--deep);padding:9px 20px;border-radius:999px;margin:4px;font-size:15px;font-weight:700;cursor:pointer}
+.filters button.active{background:var(--deep);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.card{border:1px solid #eee;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.card.thumb{height:150px;display:flex;align-items:center;justify-content:center;font-size:64px;background:var(--sand)}
+.card.body{padding:20px}
+.card h3{font-size:19px;margin-bottom:6px}
+.tag{display:inline-block;background:var(--cream);color:var(--main);font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;margin-bottom:8px}
+.price{color:var(--main);font-weight:900;font-size:20px;margin-top:10px}
+.price small{color:var(--muted);font-size:13px;font-weight:400}
+.tool{background:var(--cream);border-radius:20px;padding:36px 28px}
+.q{margin-bottom:18px}
+.q label{display:block;font-weight:700;margin-bottom:8px}
+.q select,.q input[type=text],.q input[type=tel],.q input[type=date],.q input[type=number],.q textarea{width:100%;padding:12px;border:1.5px solid #ddd;border-radius:10px;font-size:16px;font-family:inherit}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{border:1.5px solid #ccc;background:#fff;padding:9px 16px;border-radius:999px;cursor:pointer;font-size:15px}
+.opts button.sel{background:var(--main);border-color:var(--main);color:#fff;font-weight:700}
+#calcResult{background:#fff;border:2px dashed var(--main);border-radius:14px;padding:20px;margin-top:20px;display:none}
+#calcResult h3{color:var(--main);margin-bottom:6px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.step{background:var(--cream);border-radius:16px;padding:24px 18px;text-align:center}
+.step.n{width:48px;height:48px;background:var(--main);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;margin:0 auto 12px}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.member{border:1px solid #eee;border-radius:16px;padding:26px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.avatar{width:96px;height:96px;border-radius:50%;background:var(--deep);color:#fff;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;margin:0 auto 14px}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.review{background:#fff;border:1px solid #eee;border-left:5px solid var(--lime);border-radius:12px;padding:22px;box-shadow:0 4px 12px rgba(0,0,0,.05)}
+.stars{color:var(--gold);letter-spacing:2px;font-size:18px}
+.faq-item{border:1px solid #eee;border-radius:12px;margin-bottom:12px;overflow:hidden}
+.faq-q{width:100%;text-align:left;background:#fff;border:none;padding:18px 20px;font-size:16px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between}
+.faq-a{display:none;padding:0 20px 18px;color:var(--muted)}
+.faq-item.open.faq-a{display:block}
+.form-wrap{background:var(--deep);border-radius:20px;padding:36px 28px;color:#fff}
+.form-wrap h2{color:#fff}
+.form-wrap.sub{color:#cfe3df}
+.form-wrap label{display:block;font-weight:700;margin:14px 0 6px}
+.form-wrap input,.form-wrap select,.form-wrap textarea{width:100%;padding:12px;border-radius:10px;border:none;font-size:16px;font-family:inherit}
+#msgBox{width:100%;min-height:150px;padding:14px;border-radius:10px;font-size:15px;font-family:inherit;margin-top:14px;display:none}
+.copy-btn{background:var(--lime);color:#1a2e05;border:none;padding:13px 28px;border-radius:999px;font-weight:900;font-size:16px;cursor:pointer;margin-top:12px}
+.copy-ok{color:#a7f3d0;font-weight:700;margin-left:10px}
+footer{background:#222;color:#bbb;text-align:center;padding:36px 20px 110px;font-size:14px}
+.mobile-bar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:99;background:#fff;box-shadow:0 -2px 12px rgba(0,0,0,.15);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:10px}
+.mobile-bar a{flex:1;text-align:center;padding:13px;border-radius:999px;font-weight:900;text-decoration:none;font-size:16px}
+.mobile-bar.call{background:#fff;border:2px solid var(--main);color:var(--main)}
+.mobile-bar.book{background:var(--main);color:#fff}
+@media(max-width:640px){
+.hero h1{font-size:30px}.hero{padding:56px 16px 64px}
+section{padding:44px 16px}.nav a:not(.cta){display:none}
+.mobile-bar{display:flex}
+}
+</style>
+<style>html,body{overflow-x:hidden}</style>
+</head>
+<body>
+<div class="demo-bar">⚠ DEMO 示範網站｜店名、價目、地點、評價皆為示範假設，非真實店家</div>
+<header><div class="nav">
+<div class="logo">🛡 安居<span>除蟲消毒</span></div>
+<div><a href="#services">服務價目</a><a href="#calc">報價試算</a><a href="#team">團隊</a><a href="#faq">常見問題</a><a class="cta" href="#book">免費勘查預約</a></div>
+</div></header>
+
+<div class="hero">
+<div class="ic">🛡</div>
+<h1>蟲害找上門，<br>我們讓牠搬出去</h1>
+<p>環保署核可藥劑・施工後 90 天保固・免費到府勘查報價。蟑螂、白蟻、老鼠、蚊蠅，一次處理乾淨。</p>
+<a class="btn" href="#calc">30 秒試算報價 →</a>
+<a class="btn ghost" href="#services">看看服務價目</a>
+<div class="badges"><span>✓ 環保署核可藥劑</span><span>✓ 90 天施工保固</span><span>✓ 免費到府勘查</span><span>✓ 寵物友善藥劑可選</span></div>
+<p style="margin-top:18px;font-size:14px;opacity:.85">📍 台北市中山區示範路 56 號（示範地址）｜⏰ 週一至週六 08:30–18:00・緊急案件 24 小時專線</p>
+</div>
+
+<section id="services">
+<h2>服務價目表</h2>
+<p class="sub">以下為示範參考價，實際報價以免費到府勘查後為準・含稅・含 90 天保固</p>
+<div class="filters">
+<button class="active" onclick="filterItems('all',this)">全部服務</button>
+<button onclick="filterItems('home',this)">居家除蟲</button>
+<button onclick="filterItems('biz',this)">商業空間</button>
+<button onclick="filterItems('disinfect',this)">消毒防疫</button>
+<button onclick="filterItems('prevent',this)">預防保養</button>
+</div>
+<div class="grid" id="serviceGrid">
+<div class="card" data-cat="home"><div class="thumb">🪳</div><div class="body"><span class="tag">居家除蟲</span><h3>居家蟑螂防治</h3><p>德國蟑螂、美洲大蟑全套處理：餌劑點放＋縫隙噴灑＋孳生源檢查，廚房浴室重點防護。</p><p class="price">NT$ 2,500 起 <small>/ 30 坪以下住宅</small></p></div></div>
+<div class="card" data-cat="home"><div class="thumb">🪵</div><div class="body"><span class="tag">居家除蟲</span><h3>白蟻防治工程</h3><p>木作、地板、門框蟻道檢查，鑽孔灌注＋土壤處理，附白蟻防治保固書，最長保固 3 年。</p><p class="price">NT$ 8,000 起 <small>/ 依坪數與蟻害範圍報價</small></p></div></div>
+<div class="card" data-cat="home"><div class="thumb">🐭</div><div class="body"><span class="tag">居家除蟲</span><h3>老鼠防治</h3><p>鼠跡調查、封堵入侵孔洞、捕鼠器佈放＋追蹤回訪，直到確認無鼠跡為止。</p><p class="price">NT$ 3,800 起 <small>/ 含 2 次追蹤回訪</small></p></div></div>
+<div class="card" data-cat="home"><div class="thumb">🦟</div><div class="body"><span class="tag">居家除蟲</span><h3>蚊蠅・跳蚤處理</h3><p>陽台積水源檢查、紗窗破損建議、跳蚤熱點噴灑，有毛孩的家庭可選寵物友善藥劑。</p><p class="price">NT$ 2,000 起 <small>/ 30 坪以下住宅</small></p></div></div>
+<div class="card" data-cat="biz"><div class="thumb">🍽️</div><div class="body"><span class="tag">商業空間</span><h3>餐飲店定期防治</h3><p>餐廳、小吃店每月定期防治，符合衛生局稽查要求，附每月防治紀錄表供查核。</p><p class="price">NT$ 3,000 起 <small>/ 月・依店面坪數報價</small></p></div></div>
+<div class="card" data-cat="biz"><div class="thumb">🏢</div><div class="body"><span class="tag">商業空間</span><h3>辦公室・大樓公共區防治</h3><p>辦公室、管委會公共區域、地下室整棟防治，可配合夜間或假日施工不影響營運。</p><p class="price">NT$ 6,000 起 <small>/ 次・依範圍報價</small></p></div></div>
+<div class="card" data-cat="disinfect"><div class="thumb">🧴</div><div class="body"><span class="tag">消毒防疫</span><h3>全室環境消毒</h3><p>次氯酸水／二氧化氯空間噴霧＋高接觸面擦拭，適合搬家入住、腸病毒流行期、長輩嬰幼兒家庭。</p><p class="price">NT$ 2,800 起 <small>/ 30 坪以下住宅</small></p></div></div>
+<div class="card" data-cat="disinfect"><div class="thumb">🦠</div><div class="body"><span class="tag">消毒防疫</span><h3>營業場所防疫消毒</h3><p>補習班、健身房、托嬰中心定期消毒，附消毒紀錄與證明，家長與顧客看得到安心。</p><p class="price">NT$ 4,500 起 <small>/ 次・依坪數報價</small></p></div></div>
+<div class="card" data-cat="prevent"><div class="thumb">📅</div><div class="body"><span class="tag">預防保養</span><h3>年度預防保養方案</h3><p>一年 4 次定期巡檢＋防治，季節交替前主動提醒，蟲害還沒出現就先擋下來。</p><p class="price">NT$ 9,600 起 <small>/ 年・30 坪以下住宅</small></p></div></div>
+<div class="card" data-cat="prevent"><div class="thumb">🏠</div><div class="body"><span class="tag">預防保養</span><h3>新屋入住防蟲健檢</h3><p>裝潢後、入住前的完整檢查：白蟻、蟑螂孳生源、管線孔洞一次盤點，附健檢報告。</p><p class="price">NT$ 1,800 起 <small>/ 次・30 坪以下住宅</small></p></div></div>
+</div>
+</section>
+
+<section id="calc">
+<div class="tool">
+<h2>🧮 除蟲報價試算</h2>
+<p class="sub">選蟲害種類、填坪數，馬上算出參考價位，結果會自動帶進預約表單</p>
+<div class="q"><label>蟲害種類（可複選）</label><div class="opts" id="pestOpts">
+<button onclick="togglePest(this,'蟑螂')">🪳 蟑螂</button>
+<button onclick="togglePest(this,'白蟻')">🪵 白蟻</button>
+<button onclick="togglePest(this,'老鼠')">🐭 老鼠</button>
+<button onclick="togglePest(this,'蚊蠅／跳蚤')">🦟 蚊蠅／跳蚤</button>
+<button onclick="togglePest(this,'消毒')">🧴 只要環境消毒</button></div></div>
+<div class="q"><label>空間坪數</label><input type="number" id="ping" min="5" max="500" placeholder="例：32（請填數字，單位：坪）"></div>
+<div class="q"><label>空間類型</label><div class="opts" data-q="type">
+<button onclick="pick(this,'type','住宅')">🏠 住宅</button>
+<button onclick="pick(this,'type','餐飲店')">🍽️ 餐飲店</button>
+<button onclick="pick(this,'type','辦公室／大樓')">🏢 辦公室／大樓</button>
+<button onclick="pick(this,'type','其他營業場所')">🏪 其他營業場所</button></div></div>
+<div class="q"><label>家中有小孩或寵物嗎？</label><div class="opts" data-q="safe">
+<button onclick="pick(this,'safe','有小孩／寵物，需用友善藥劑')">有， 請用寵物友善藥劑</button>
+<button onclick="pick(this,'safe','無')">沒有</button></div></div>
+<button class="btn dark" onclick="calcPrice()">試算參考報價 →</button>
+<div id="calcResult"></div>
+<p style="margin-top:14px;font-size:13px;color:var(--muted)">※ 試算為示範參考價，實際報價以免費到府勘查後為準；白蟻防治因蟻害範圍差異大，須現場評估。</p>
+</div>
+</section>
+
+<section>
+<h2>服務流程</h2>
+<p class="sub">從勘查到保固，五步驟一次說清楚</p>
+<div class="steps">
+<div class="step"><div class="n">1</div><h3>免費到府勘查</h3><p>預約後 48 小時內到府，檢查蟲跡、孳生源與入侵孔洞，全程不收費。</p></div>
+<div class="step"><div class="n">2</div><h3>報價確認</h3><p>當場說明處理方式、藥劑種類與費用，報價單白紙黑字，確認後才施工。</p></div>
+<div class="step"><div class="n">3</div><h3>專業施作</h3><p>持證技師依標準流程施工，家具不需大搬動，施工約 1–2 小時完成。</p></div>
+<div class="step"><div class="n">4</div><h3>複查追蹤</h3><p>施工後 2 週與 6 週主動回訪檢查，確認蟲害確實受到控制。</p></div>
+<div class="step"><div class="n">5</div><h3>90 天保固</h3><p>保固期內同一蟲害復發，免費再處理一次；白蟻防治另有最長 3 年保固。</p></div>
+</div>
+</section>
+
+<section id="team">
+<h2>專業團隊</h2>
+<p class="sub">全員持有病媒防治專業技術人員證照，平均年資 9 年</p>
+<div class="team">
+<div class="member"><div class="avatar">成</div><h3>許志成 技術總監</h3><p style="color:var(--main);font-weight:700">病媒防治證照・15 年經驗</p><p>前大型連鎖餐飲集團防治顧問，經手超過 2,000 場次施工。專長：白蟻防治工程、餐飲業定期防治規劃。堅持「先找到源頭，再談用藥」。</p></div>
+<div class="member"><div class="avatar">玲</div><h3>林秀玲 客服經理</h3><p style="color:var(--main);font-weight:700">客戶服務・10 年經驗</p><p>從第一通電話到保固期滿，全程由她追蹤進度。最常被客人稱讚「解釋得比施工還清楚」，會先把藥劑安全與注意事項講明白再約時間。</p></div>
+<div class="member"><div class="avatar">傑</div><h3>張家傑 資深技師</h3><p style="color:var(--main);font-weight:700">病媒防治證照・8 年經驗</p><p>專攻老鼠與蟑螂防治，找鼠洞、封孔洞的眼力一流。施工細心、收尾乾淨，許多老客戶指定要他回訪，家有兩隻貓，特別懂寵物家庭的需求。</p></div>
+</div>
+</section>
+
+<section>
+<h2>客戶怎麼說</h2>
+<p class="sub">累計服務超過 3,500 戶家庭與店家（示範數字）</p>
+<div class="reviews">
+<div class="review"><div class="stars">★★★★★</div><p>「廚房德國蟑螂多到半夜開燈會嚇一跳，施工一次、兩週回訪後幾乎看不到了。技師還幫我們找到流理台下的縫隙，補起來就沒再復發。」</p><p><b>— 李太太・台北市中山區住戶</b></p></div>
+<div class="review"><div class="stars">★★★★★</div><p>「我們是小吃店，每月定期防治後衛生稽查都順利通過，防治紀錄表直接就能交。老闆娘說，終於不用再怕客人看到蟑螂。」</p><p><b>— 阿明・示範路牛肉麵店老闆</b></p></div>
+<div class="review"><div class="stars">★★★★★</div><p>「家裡有小孩和貓，施工前客服先把藥劑成分和注意事項講得很清楚，選了寵物友善藥劑，施工完通風兩小時就能回家，很安心。」</p><p><b>— 王小姐・新北市板橋區住戶</b></p></div>
+<div class="review"><div class="stars">★★★★☆</div><p>「白蟻把書房木地板吃出一個洞，許總監來勘查後報價透明，灌注加保固三年。施工那天很準時，唯一小缺點是鑽孔聲音有點大，要先跟鄰居打招呼。」</p><p><b>— 陳先生・台北市大安區住戶</b></p></div>
+</div>
+</section>
+
+<section id="faq">
+<h2>常見問題</h2>
+<p class="sub">藥劑安全、施工準備、保固問題一次解答</p>
+<div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">除蟲藥劑對小孩、寵物安全嗎？<span>＋</span></button><div class="faq-a">我們使用環保署核可藥劑，施工前會先確認家中有無嬰幼兒、孕婦與寵物，並可改用寵物友善藥劑。施工後依藥劑種類需通風 1–2 小時，技師離場前會逐項說明注意事項。</div></div>
+<div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">報價怎麼算？勘查真的免費嗎？<span>＋</span></button><div class="faq-a">到府勘查完全免費，技師現場評估蟲害種類、範圍與坪數後才報價，報價單列明項目與費用。您確認後才施工，不施工不收任何費用。</div></div>
+<div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">怎麼預約？最快什麼時候可以施工？<span>＋</span></button><div class="faq-a">下方表單填寫後複製訊息傳到官方 Line，或直接來電。一般案件勘查後 2–3 天可安排施工；蟑螂、老鼠等緊急案件可安排 24 小時內到府。</div></div>
+<div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">施工前需要把家具搬開、東西收起來嗎？<span>＋</span></button><div class="faq-a">不用大搬動。只需將廚房檯面食物、餐具收進櫃內，寵物暫時移到未施工房間或外出。技師施工前會先鋪設防護，結束後協助復原。</div></div>
+<div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">保固怎麼算？復發了怎麼辦？<span>＋</span></button><div class="faq-a">一般除蟲施工保固 90 天，保固期內同一蟲害復發免費再處理一次；白蟻防治依工程內容保固 1–3 年，保固書會載明範圍與期限。</div></div>
+<div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">你們服務哪些地區？停車方便嗎？<span>＋</span></button><div class="faq-a">示範服務範圍為大台北地區，台北市、新北市皆可到府；其他縣市請先來電確認。技師開工程車到府，社區大樓請先協助登記車位或告知附近停車場位置。</div></div>
+</section>
+
+<section id="book">
+<div class="form-wrap">
+<h2>預約免費勘查</h2>
+<p class="sub">填完表單，複製訊息傳到官方 Line 就完成預約</p>
+<label>聯絡人姓名 *</label><input type="text" id="fName" placeholder="例：王小明">
+<label>聯絡電話 *</label><input type="tel" id="fPhone" placeholder="例：0912-345-678">
+<label>想處理的服務</label>
+<select id="fService">
+<option value="">請選擇服務</option>
+<option>居家蟑螂防治 NT$2,500 起</option>
+<option>白蟻防治工程 NT$8,000 起</option>
+<option>老鼠防治 NT$3,800 起</option>
+<option>蚊蠅・跳蚤處理 NT$2,000 起</option>
+<option>餐飲店定期防治 NT$3,000 起／月</option>
+<option>辦公室・大樓公共區防治 NT$6,000 起</option>
+<option>全室環境消毒 NT$2,800 起</option>
+<option>營業場所防疫消毒 NT$4,500 起</option>
+<option>年度預防保養方案 NT$9,600 起／年</option>
+<option>新屋入住防蟲健檢 NT$1,800 起</option>
+<option>先免費勘查再決定</option>
+</select>
+<label>施工地址（區／路即可）</label><input type="text" id="fAddr" placeholder="例：台北市中山區示範路附近">
+<label>希望勘查日期</label><input type="date" id="fDate">
+<label>蟲害狀況描述／試算結果</label><textarea id="fNote" rows="3" placeholder="例：廚房晚上常看到小蟑螂，約 30 坪…"></textarea>
+<button class="btn" style="margin-top:20px;width:100%" onclick="genMsg()">產生 LINE 預約訊息</button>
+<textarea id="msgBox" readonly></textarea>
+<button class="copy-btn" id="copyBtn" style="display:none" onclick="copyMsg()">一鍵複製訊息</button>
+<span class="copy-ok" id="copyOk"></span>
+<p style="margin-top:16px;font-size:14px;color:#cfe3df">送出後請將訊息貼到官方 Line（ID：@anjuchuchong-demo，示範帳號），我們會在營業時間內回覆確認勘查時間。</p>
+</div>
+</section>
+
+<footer>
+<p>安居除蟲消毒｜專業除蟲・白蟻防治・環境消毒（示範網站）</p>
+<p>電話 02-3456-7890（示範號碼）・台北市中山區示範路 56 號（示範地址）・週一至週六 08:30–18:00</p>
+<p style="margin-top:12px">本網站為一頁式網站示範作品，店名、價目、地點、團隊、評價皆為示範假設，非真實店家；正式使用前請換成真實資料。</p>
+<p>© 2026 安居除蟲消毒 Demo｜由 MONO AI 影像工作室示範製作</p>
+</footer>
+
+<div class="mobile-bar">
+<a class="call" href="tel:0234567890">📞 打電話</a>
+<a class="book" href="#book">免費勘查</a>
+</div>
+
+<script>
+function filterItems(cat,btn){
+document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+document.querySelectorAll('#serviceGrid.card').forEach(c=>{
+c.style.display=(cat==='all'||c.dataset.cat===cat)?'':'none';
+});
+}
+function toggleFaq(btn){btn.parentElement.classList.toggle('open');}
+var ans={};
+function pick(el,q,v){
+el.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('sel'));
+el.classList.add('sel');ans[q]=v;
+}
+var pests=[];
+function togglePest(el,name){
+el.classList.toggle('sel');
+var i=pests.indexOf(name);
+if(i>=0){pests.splice(i,1);}else{pests.push(name);}
+}
+function calcPrice(){
+if(pests.length===0){alert('請先選一種蟲害種類喔！');return;}
+var ping=parseFloat(document.getElementById('ping').value);
+if(!ping||ping<5){alert('請填寫空間坪數（至少 5 坪）！');return;}
+var type=ans.type||'住宅';
+var safe=ans.safe||'無';
+var basePer={ '蟑螂':80,'白蟻':260,'老鼠':120,'蚊蠅／跳蚤':65,'消毒':90};
+var baseFee={ '蟑螂':1500,'白蟻':5000,'老鼠':2200,'蚊蠅／跳蚤':1200,'消毒':1800};
+var low=0,high=0,items=[];
+pests.forEach(function(p){
+var l=Math.round(baseFee[p]+basePer[p]*ping);
+var h=Math.round(l*1.4);
+low+=l;high+=h;items.push(p+' 約 NT$'+l.toLocaleString()+'–'+h.toLocaleString());
+});
+if(type==='餐飲店'||type==='辦公室／大樓'||type==='其他營業場所'){low=Math.round(low*1.2);high=Math.round(high*1.2);}
+var extra=safe.indexOf('友善')>=0?'另加寵物友善藥劑費約 NT$500。':'';
+var box=document.getElementById('calcResult');
+box.style.display='block';
+box.innerHTML='<h3>參考報價：NT$'+low.toLocaleString()+' – '+high.toLocaleString()+'</h3>'
++'<p>蟲害：'+pests.join('、')+'｜坪數：'+ping+' 坪｜空間：'+type+'｜小孩／寵物：'+safe+'</p>'
++'<p style="margin-top:6px">'+items.join('<br>')+'</p>'
++'<p style="margin-top:6px">'+extra+'實際報價以免費到府勘查後為準，已幫你把試算結果帶進下方預約表單囉！</p>';
+var map={'蟑螂':'居家蟑螂防治 NT$2,500 起','白蟻':'白蟻防治工程 NT$8,000 起','老鼠':'老鼠防治 NT$3,800 起','蚊蠅／跳蚤':'蚊蠅・跳蚤處理 NT$2,000 起','消毒':'全室環境消毒 NT$2,800 起'};
+var sel=document.getElementById('fService');
+for(var j=0;j<sel.options.length;j++){if(sel.options[j].value===map[pests[0]]){sel.selectedIndex=j;}}
+document.getElementById('fNote').value=''+pests.join('、')+'／'+ping+' 坪／'+type+'／小孩寵物：'+safe+'，參考價 NT$'+low.toLocaleString()+'–'+high.toLocaleString()+'。'+extra;
+box.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function genMsg(){
+var n=document.getElementById('fName').value.trim();
+var p=document.getElementById('fPhone').value.trim();
+if(!n||!p){alert('請先填寫姓名與電話喔！');return;}
+var msg='\n姓名：'+n+'\n電話：'+p
++'\n服務：'+(document.getElementById('fService').value||'未選擇')
++'\n地址：'+(document.getElementById('fAddr').value.trim()||'未填寫')
++'\n希望日期：'+(document.getElementById('fDate').value||'未指定')
++'\n狀況描述：'+(document.getElementById('fNote').value.trim()||'無');
+var box=document.getElementById('msgBox');
+box.style.display='block';box.value=msg;
+document.getElementById('copyBtn').style.display='inline-block';
+document.getElementById('copyOk').textContent='';
+box.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function copyMsg(){
+var box=document.getElementById('msgBox');
+function done(){document.getElementById('copyOk').textContent='✓ 已複製！貼到 LINE 就可以傳囉';}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(box.value).then(done).catch(function(){box.select();document.execCommand('copy');done();});}
+else{box.select();document.execCommand('copy');done();}
+}
+</script>
+</body>
+</html>

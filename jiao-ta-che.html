@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>輪轉單車工作室｜台北單車專賣・維修保養</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans TC",-apple-system,"Microsoft JhengHei","PingFang TC",sans-serif;color:#1f2937;background:#fff7ed;line-height:1.7;overflow-x:hidden}
+.demo-bar{background:#dc2626;color:#fff;text-align:center;padding:8px 12px;font-size:14px;font-weight:700;letter-spacing:1px}
+header{background:#12395b;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50}
+header .logo{font-size:22px;font-weight:900;letter-spacing:2px}
+header .logo span{color:#f97316}
+header nav a{color:#fff;text-decoration:none;margin-left:18px;font-size:15px}
+.hero{background:linear-gradient(135deg,#12395b 0%,#1d5a8a 55%,#f97316 130%);color:#fff;text-align:center;padding:90px 20px 80px}
+.hero h1{font-size:44px;font-weight:900;line-height:1.25;margin-bottom:16px}
+.hero p{font-size:19px;max-width:640px;margin:0 auto 28px;color:#e0eaf3}
+.btn{display:inline-block;background:#f97316;color:#fff;padding:14px 34px;border-radius:999px;font-weight:700;text-decoration:none;font-size:17px;border:none;cursor:pointer}
+.btn:hover{background:#ea580c}
+.btn.ghost{background:transparent;border:2px solid #fff;margin-left:12px}
+section{max-width:1080px;margin:0 auto;padding:64px 20px}
+h2{font-size:30px;font-weight:900;color:#12395b;text-align:center;margin-bottom:8px}
+.sub{text-align:center;color:#6b7280;margin-bottom:36px}
+.filters{text-align:center;margin-bottom:28px}
+.filters button{background:#fff;border:2px solid #12395b;color:#12395b;padding:8px 20px;border-radius:999px;margin:4px;cursor:pointer;font-size:15px;font-weight:700}
+.filters button.active{background:#12395b;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.card{background:#fff;border-radius:16px;padding:24px;box-shadow:0 4px 16px rgba(18,57,91,.08);border-top:5px solid #f97316}
+.card .tag{display:inline-block;background:#ffedd5;color:#c2410c;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.card h3{font-size:20px;color:#12395b;margin-bottom:6px}
+.card p{font-size:15px;color:#4b5563;margin-bottom:12px}
+.price{font-size:22px;font-weight:900;color:#ea580c}
+.price small{font-size:13px;color:#6b7280;font-weight:400}
+.quiz{background:#12395b;border-radius:20px;padding:36px 28px;color:#fff}
+.quiz h2{color:#fff}
+.quiz .sub{color:#cbd5e1}
+.quiz label{display:block;font-weight:700;margin:18px 0 8px}
+.quiz .opts{display:flex;flex-wrap:wrap;gap:10px}
+.quiz .opts button{background:rgba(255,255,255,.12);color:#fff;border:2px solid rgba(255,255,255,.4);padding:10px 18px;border-radius:999px;cursor:pointer;font-size:15px}
+.quiz .opts button.sel{background:#f97316;border-color:#f97316}
+.quiz-result{background:#fff;color:#12395b;border-radius:12px;padding:20px;margin-top:24px;display:none}
+.quiz-result h3{font-size:20px;margin-bottom:6px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.step{background:#fff;border-radius:16px;padding:24px;text-align:center;box-shadow:0 4px 16px rgba(18,57,91,.08)}
+.step .num{width:48px;height:48px;background:#f97316;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;margin:0 auto 12px}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.member{background:#fff;border-radius:16px;padding:28px;text-align:center;box-shadow:0 4px 16px rgba(18,57,91,.08)}
+.avatar{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#12395b,#f97316);color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;margin:0 auto 14px}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.review{background:#fff;border-radius:16px;padding:24px;box-shadow:0 4px 16px rgba(18,57,91,.08)}
+.review .stars{color:#f59e0b;font-size:18px;letter-spacing:2px}
+.faq-item{background:#fff;border-radius:12px;margin-bottom:12px;overflow:hidden;box-shadow:0 2px 8px rgba(18,57,91,.06)}
+.faq-q{padding:18px 20px;font-weight:700;cursor:pointer;color:#12395b;display:flex;justify-content:space-between}
+.faq-a{padding:0 20px 18px;color:#4b5563;display:none}
+.faq-item.open .faq-a{display:block}
+form{background:#fff;border-radius:20px;padding:32px 28px;box-shadow:0 4px 20px rgba(18,57,91,.1)}
+form label{display:block;font-weight:700;margin:14px 0 6px;color:#12395b}
+form input,form select,form textarea{width:100%;padding:12px;border:2px solid #d1d5db;border-radius:10px;font-size:16px;font-family:inherit}
+form input:focus,form select:focus,form textarea:focus{border-color:#f97316;outline:none}
+#lineMsg{background:#f1f5f9;border-radius:12px;padding:18px;margin-top:20px;white-space:pre-wrap;display:none;font-size:15px}
+.copy-ok{color:#15803d;font-weight:700;margin-left:10px;display:none}
+footer{background:#12395b;color:#cbd5e1;text-align:center;padding:36px 20px;font-size:14px}
+.mobile-bar{display:none}
+@media(max-width:768px){
+  .hero h1{font-size:32px}
+  header nav{display:none}
+  section{padding:48px 16px}
+  .mobile-bar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:99;background:#fff;box-shadow:0 -2px 12px rgba(0,0,0,.15)}
+  .mobile-bar a{flex:1;text-align:center;padding:14px 0;font-weight:700;text-decoration:none;font-size:16px}
+  .mobile-bar a.call{color:#12395b}
+  .mobile-bar a.book{background:#f97316;color:#fff}
+  body{padding-bottom:52px}
+}
+</style>
+</head>
+<body>
+<div class="demo-bar">DEMO 示範網站｜本頁店名、價目、地點、評價皆為示範假設，非真實店家資訊</div>
+<header><div class="logo">輪轉<span>單車</span>工作室</div><nav><a href="#menu">車款價目</a><a href="#quiz">選車測驗</a><a href="#team">團隊</a><a href="#faq">常見問題</a><a href="#book">預約</a></nav></header>
+
+<section class="hero" style="max-width:none;padding:90px 20px 80px">
+<h1>騎出去，<br>風就是你的。</h1>
+<p>從第一台通勤車到夢想中的公路車，輪轉單車陪你找到最對的那一台。專業 Fitting、終身免費基礎調校，買車不是結束，是開始。</p>
+<a class="btn" href="#book">預約試騎</a><a class="btn ghost" href="#menu">看看車款</a>
+<p style="margin-top:22px;font-size:14px;color:#cbd5e1">營業時間 10:00–21:00（週一公休）｜示範地址：台北市大安區示範路 88 號</p>
+</section>
+
+<section id="menu">
+<h2>車款與服務價目</h2>
+<p class="sub">點分類只看你想看的，價格含基本組裝與首次調校</p>
+<div class="filters">
+<button class="active" data-filter="all">全部</button>
+<button data-filter="road">公路車</button>
+<button data-filter="mtb">登山車</button>
+<button data-filter="city">城市通勤</button>
+<button data-filter="ebike">電動輔助</button>
+<button data-filter="service">維修保養</button>
+</div>
+<div class="grid" id="menuGrid">
+<div class="card" data-cat="road"><span class="tag">公路車</span><h3>疾風 R7 碳纖公路車</h3><p>全碳纖車架、Shimano 105 變速，輕量爬坡首選，適合想認真騎長途的你。</p><div class="price">NT$ 58,000 <small>起</small></div></div>
+<div class="card" data-cat="road"><span class="tag">公路車</span><h3>晨光 R3 鋁合金公路車</h3><p>入門公路車最佳起點，舒適幾何設計，週末百 K 輕鬆上手。</p><div class="price">NT$ 26,800 <small>起</small></div></div>
+<div class="card" data-cat="mtb"><span class="tag">登山車</span><h3>野徑 X5 硬尾登山車</h3><p>前叉避震 120mm，林道、碎石路都穩，假日上山探險的好夥伴。</p><div class="price">NT$ 32,500 <small>起</small></div></div>
+<div class="card" data-cat="mtb"><span class="tag">登山車</span><h3>峰嶺 X9 全避震登山車</h3><p>前後避震、29 吋輪徑，挑戰技術型林道的進階選擇。</p><div class="price">NT$ 78,000 <small>起</small></div></div>
+<div class="card" data-cat="city"><span class="tag">城市通勤</span><h3>漫遊 C2 平把通勤車</h3><p>輕巧好牽、內三速變速，上下班、買菜、接送都方便。</p><div class="price">NT$ 12,800 <small>起</small></div></div>
+<div class="card" data-cat="city"><span class="tag">城市通勤</span><h3>小折 F1 摺疊車</h3><p>20 吋小輪徑、10 秒快折，可上捷運、塞後車廂，通勤族最愛。</p><div class="price">NT$ 15,600 <small>起</small></div></div>
+<div class="card" data-cat="ebike"><span class="tag">電動輔助</span><h3>輕電 E3 電輔通勤車</h3><p>中置電機、續航約 80 公里，爬坡不流汗，長輩與通勤族都適合。</p><div class="price">NT$ 46,000 <small>起</small></div></div>
+<div class="card" data-cat="ebike"><span class="tag">電動輔助</span><h3>山行 E7 電輔登山車</h3><p>大扭力電機＋全避震，輕鬆征服陡坡林道。</p><div class="price">NT$ 98,000 <small>起</small></div></div>
+<div class="card" data-cat="service"><span class="tag">維修保養</span><h3>全車大保養</h3><p>拆洗傳動、輪組偏擺校正、煞車變速全調，含耗材健檢報告。</p><div class="price">NT$ 2,800 <small>/ 次</small></div></div>
+<div class="card" data-cat="service"><span class="tag">維修保養</span><h3>基礎調校＋洗車</h3><p>變速煞車微調、鏈條清潔上油，約 40 分鐘交車。</p><div class="price">NT$ 600 <small>/ 次</small></div></div>
+</div>
+</section>
+
+<section id="quiz">
+<div class="quiz">
+<h2>30 秒選車測驗</h2>
+<p class="sub">回答三個問題，找出最適合你的車，結果會自動帶進下方預約表單</p>
+<label>1. 你最常騎車做什麼？</label>
+<div class="opts" data-q="use"><button data-v="commute">上下班通勤</button><button data-v="weekend">週末休閒運動</button><button data-v="race">認真練車、挑戰長途</button><button data-v="trail">上山越野林道</button></div>
+<label>2. 每週大概騎多遠？</label>
+<div class="opts" data-q="dist"><button data-v="short">30 公里以下</button><button data-v="mid">30–100 公里</button><button data-v="long">100 公里以上</button></div>
+<label>3. 預算大概多少？</label>
+<div class="opts" data-q="budget"><button data-v="low">2 萬以下</button><button data-v="mid">2–5 萬</button><button data-v="high">5 萬以上</button></div>
+<div style="text-align:center;margin-top:26px"><button class="btn" onclick="calcBike()">看我的推薦車款</button></div>
+<div class="quiz-result" id="quizResult"></div>
+</div>
+</section>
+
+<section>
+<h2>從進門到上路，五個步驟</h2>
+<p class="sub">第一次買車也不用怕，我們陪你走完每一步</p>
+<div class="steps">
+<div class="step"><div class="num">1</div><h3>聊聊需求</h3><p>告訴我們你的用途、預算與身高，店員先聽再推薦。</p></div>
+<div class="step"><div class="num">2</div><h3>試騎體驗</h3><p>現場多款車免費試騎，實際踩過才知道合不合。</p></div>
+<div class="step"><div class="num">3</div><h3>專業 Fitting</h3><p>量測身形、調整座墊與把手高度，騎姿正確不痠痛。</p></div>
+<div class="step"><div class="num">4</div><h3>成交交車</h3><p>配件一次配齊、安全帽鎖具都有優惠價，當天就能騎回家。</p></div>
+<div class="step"><div class="num">5</div><h3>售後陪騎</h3><p>終身免費基礎調校，每月還有新手團騎活動。</p></div>
+</div>
+</section>
+
+<section id="team">
+<h2>認識我們的團隊</h2>
+<p class="sub">修車、帶騎、陪你聊車的人，都在這裡</p>
+<div class="team">
+<div class="member"><div class="avatar">阿哲</div><h3>陳哲宇｜店長・首席技師</h3><p>騎齡 15 年，環島 6 次、武嶺 3 次。專長公路車 Fitting 與變速系統疑難雜症，相信「車調得好，人才騎得久」。</p></div>
+<div class="member"><div class="avatar">小曼</div><h3>林小曼｜選車顧問</h3><p>前女子公路車隊選手，專門陪第一次買車的客人慢慢挑。最常說的一句話：「不用買最貴的，買最適合你的。」</p></div>
+<div class="member"><div class="avatar">阿凱</div><h3>張凱翔｜登山車技師・領騎</h3><p>林道玩家，假日團騎領騎員。電輔登山車與避震設定是他的強項，摔過的坑都幫你先踩過了。</p></div>
+</div>
+</section>
+
+<section>
+<h2>車友怎麼說</h2>
+<div class="reviews">
+<div class="review"><div class="stars">★★★★★</div><p>「第一次買公路車什麼都不懂，小曼花了一個多小時陪我試騎三台，最後選的 R3 騎了半年完全沒後悔。」</p><p><strong>— 志豪，32 歲・上班族</strong></p></div>
+<div class="review"><div class="stars">★★★★★</div><p>「變速一直跳檔，跑了兩家店都沒修好，阿哲十分鐘就找到問題，收費還比預期便宜。」</p><p><strong>— 美玲，45 歲・假日騎士</strong></p></div>
+<div class="review"><div class="stars">★★★★★</div><p>「買了電輔車給爸爸代步，店裡教他操作教了整整半小時，售後服務真的很用心。」</p><p><strong>— 怡君，28 歲・為家人選車</strong></p></div>
+<div class="review"><div class="stars">★★★★☆</div><p>「每月新手團騎帶得很好，路線不硬、休息點都安排好，騎完還會一起吃早餐，已經變成我的固定行程。」</p><p><strong>— 阿國，51 歲・團騎常客</strong></p></div>
+</div>
+</section>
+
+<section id="faq">
+<h2>常見問題</h2>
+<div class="faq-item"><div class="faq-q">買車有包含什麼服務？ <span>+</span></div><div class="faq-a">全車款含免費組裝、首次 Fitting 與終身免費基礎調校（變速、煞車微調）。交車時也會教你基本保養與換胎。</div></div>
+<div class="faq-item"><div class="faq-q">可以先試騎再決定嗎？ <span>+</span></div><div class="faq-a">可以，現場展示車皆可免費試騎，建議先預約，我們會先把你的尺寸調好，試騎體驗更準。</div></div>
+<div class="faq-item"><div class="faq-q">有分期付款嗎？ <span>+</span></div><div class="faq-a">有，店內車款可享 3 期、6 期零利率分期，結帳時出示身分證件即可辦理，詳細方案以現場公告為準。</div></div>
+<div class="faq-item"><div class="faq-q">舊車可以折抵換新車嗎？ <span>+</span></div><div class="faq-a">可以，舊車依車況評估折抵金額，最高可折 NT$8,000，評估免費，歡迎把車帶來現場看看。</div></div>
+<div class="faq-item"><div class="faq-q">預約維修要等多久？ <span>+</span></div><div class="faq-a">基礎調校約 40 分鐘可取車；全車大保養需留車 1–2 天。建議先用下方表單預約，假日建議提前 3 天。</div></div>
+<div class="faq-item"><div class="faq-q">附近好停車嗎？ <span>+</span></div><div class="faq-a">店門口可臨停單車與機車，開車可停示範路公有停車場（步行約 3 分鐘），騎 YouBike 來也有站點在路口。</div></div>
+</section>
+
+<section id="book">
+<h2>預約試騎／維修</h2>
+<p class="sub">填完表單，點「產生 LINE 訊息」，複製貼到 LINE 就能傳給我們</p>
+<form id="bookForm" onsubmit="return genMsg(event)">
+<label>姓名</label><input id="fName" required placeholder="例如：王小明">
+<label>電話</label><input id="fTel" required placeholder="例如：0912-345-678">
+<label>想預約的項目</label>
+<select id="fItem">
+<option>試騎－疾風 R7 碳纖公路車</option><option>試騎－晨光 R3 鋁合金公路車</option><option>試騎－野徑 X5 硬尾登山車</option><option>試騎－漫遊 C2 平把通勤車</option><option>試騎－小折 F1 摺疊車</option><option>試騎－輕電 E3 電輔通勤車</option><option>全車大保養 NT$2,800</option><option>基礎調校＋洗車 NT$600</option><option>專業 Fitting 服務</option><option>其他（請寫在備註）</option>
+</select>
+<label>希望日期</label><input id="fDate" type="date">
+<label>備註（身高、測驗結果等）</label><textarea id="fNote" rows="3" placeholder="例如：身高 172cm，測驗推薦晨光 R3"></textarea>
+<div style="text-align:center;margin-top:20px"><button class="btn" type="submit">產生 LINE 訊息</button></div>
+</form>
+<div id="lineMsg"></div>
+<div style="text-align:center;margin-top:14px"><button class="btn" id="copyBtn" style="display:none" onclick="copyMsg()">一鍵複製訊息</button><span class="copy-ok" id="copyOk">已複製！貼到 LINE 就可以傳囉</span></div>
+</section>
+
+<footer>
+<p><strong>輪轉單車工作室</strong>｜營業時間 10:00–21:00（週一公休）｜示範地址：台北市大安區示範路 88 號｜示範電話：02-2700-0000</p>
+<p style="margin-top:10px">本頁為示範網站，店名、價目、地點、評價皆為示範假設內容，非真實店家資訊，正式使用前請更換為真實資料。</p>
+</footer>
+
+<div class="mobile-bar"><a class="call" href="tel:0227000000">打電話</a><a class="book" href="#book">預約試騎</a></div>
+
+<script>
+const answers={};
+document.querySelectorAll('.opts button').forEach(b=>{b.addEventListener('click',()=>{const q=b.parentElement.dataset.q;b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');answers[q]=b.dataset.v;});});
+document.querySelectorAll('.filters button').forEach(b=>{b.addEventListener('click',()=>{document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('active'));b.classList.add('active');const f=b.dataset.filter;document.querySelectorAll('#menuGrid .card').forEach(c=>{c.style.display=(f==='all'||c.dataset.cat===f)?'':'none';});});});
+function calcBike(){
+  const use=answers.use, dist=answers.dist, budget=answers.budget;
+  if(!use||!dist||!budget){alert('請先回答三個問題喔！');return;}
+  let rec='', item='';
+  if(use==='trail'){rec='野徑 X5 硬尾登山車（NT$32,500 起）';item='試騎－野徑 X5 硬尾登山車';if(budget==='high'){rec='峰嶺 X9 全避震登山車（NT$78,000 起）';item='試騎－野徑 X5 硬尾登山車';}}
+  else if(use==='race'){rec='晨光 R3 鋁合金公路車（NT$26,800 起）';item='試騎－晨光 R3 鋁合金公路車';if(budget==='high'||dist==='long'){rec='疾風 R7 碳纖公路車（NT$58,000 起）';item='試騎－疾風 R7 碳纖公路車';}}
+  else if(use==='weekend'){rec=budget==='low'?'漫遊 C2 平把通勤車（NT$12,800 起）':'晨光 R3 鋁合金公路車（NT$26,800 起）';item=budget==='low'?'試騎－漫遊 C2 平把通勤車':'試騎－晨光 R3 鋁合金公路車';}
+  else{rec=budget==='low'?'漫遊 C2 平把通勤車（NT$12,800 起）':'輕電 E3 電輔通勤車（NT$46,000 起）';item=budget==='low'?'試騎－漫遊 C2 平把通勤車':'試騎－輕電 E3 電輔通勤車';}
+  const r=document.getElementById('quizResult');
+  r.style.display='block';
+  r.innerHTML='<h3>推薦給你：'+rec+'</h3><p>已經幫你把這台車帶進下方預約表單的項目欄位，直接填姓名電話就能預約試騎囉！</p>';
+  const sel=document.getElementById('fItem');
+  for(let i=0;i<sel.options.length;i++){if(sel.options[i].text===item){sel.selectedIndex=i;break;}}
+  document.getElementById('fNote').value='選車測驗推薦：'+rec;
+  r.scrollIntoView({behavior:'smooth',block:'center'});
+}
+document.querySelectorAll('.faq-q').forEach(q=>{q.addEventListener('click',()=>{q.parentElement.classList.toggle('open');});});
+function genMsg(e){
+  e.preventDefault();
+  const msg='【輪轉單車工作室・預約】\n姓名：'+document.getElementById('fName').value+'\n電話：'+document.getElementById('fTel').value+'\n項目：'+document.getElementById('fItem').value+'\n希望日期：'+(document.getElementById('fDate').value||'未指定')+'\n備註：'+(document.getElementById('fNote').value||'無');
+  const box=document.getElementById('lineMsg');
+  box.textContent=msg; box.style.display='block';
+  document.getElementById('copyBtn').style.display='inline-block';
+  document.getElementById('copyOk').style.display='none';
+  box.scrollIntoView({behavior:'smooth',block:'center'});
+  return false;
+}
+function copyMsg(){
+  const t=document.getElementById('lineMsg').textContent;
+  if(navigator.clipboard){navigator.clipboard.writeText(t).then(()=>{document.getElementById('copyOk').style.display='inline';});}
+  else{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();document.getElementById('copyOk').style.display='inline';}
+}
+</script>
+</body>
+</html>
